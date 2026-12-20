@@ -1,0 +1,30 @@
+Korean Document OCR Enhancer
+Copyright 2026 kalsearin1106-cell (https://github.com/kalsearin1106-cell)
+
+Original code, trained model parameters, documentation and synthetic benchmark
+compilation are distributed under the Apache License, Version 2.0. See LICENSE.
+
+The raster glyph references in src/photo-digits.mjs and src/print-bank.mjs
+are distributed under the SIL Open Font License, Version 1.1. Keep the
+applicable font notices and full license texts with these data files.
+
+Pretendard
+Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
+with Reserved Font Name Pretendard. See notices/Pretendard-OFL.txt.
+
+NanumGothic and NanumMyeongjo
+Copyright (c) 2010, NHN Corporation. See notices/nanumgothic-OFL.txt and
+notices/nanummyeongjo-OFL.txt for reserved names and license terms.
+
+Carlito
+Copyright 2013 The Carlito Project Authors. See notices/carlito-OFL.txt.
+
+Lato
+Copyright (c) 2010-2014 by tyPoland Lukasz Dziedzic. See notices/lato-OFL.txt.
+
+Caladea
+Copyright 2012 The Caladea Project Authors. See notices/caladea-OFL.txt.
+
+Third-party software, language models, fonts and official form sources
+retain their own terms. See THIRD_PARTY_NOTICES.md for attribution,
+training sources and the list of separately installed dependencies.
