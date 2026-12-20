@@ -14,7 +14,7 @@ for (const [url,file] of routes) {
   }
   let text=await readFile(file,'utf8');
   if(file==='demo/index.html'){
-    text=text.replace('href="/style.css"','href="./style.css?v=form42"').replace('src="/demo.mjs"','src="./demo.mjs?v=form42"')
+    text=text.replace('href="/style.css"','href="./style.css?v=progress1"').replace('src="/demo.mjs"','src="./demo.mjs?v=progress1"')
       .replace('<title>',`<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; connect-src 'self'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'">
   <title>`).replace('</main>','<p class="note">GitHub Pages가 사이트와 모델을 제공합니다. 방문 시 보안 목적으로 IP 주소가 기록됩니다. <a href="./licenses.html">라이선스</a></p></main>');
   }

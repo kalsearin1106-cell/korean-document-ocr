@@ -25,7 +25,15 @@ await page.click('#switch');
 assert.ok(await page.locator('.paper canvas').isVisible());
 await page.click('#switch');
 assert.ok(await page.locator('.paper #official').isVisible());
-await page.click('#sample');await wait();
+const messages=await page.evaluate(()=>{
+  document.querySelector('#sample').click();
+  return ['#status','#match','#sample'].map(s=>document.querySelector(s).textContent)
+    .concat(!document.querySelector('#progress').hidden);
+});
+assert.deepEqual(messages,['판독 중','판독 중','판독 중',true]);
+await wait();
+assert.ok(await page.locator('#progress').isHidden());
+assert.equal(await page.textContent('#sample'),'예시 금액 읽기');
 assert.equal(await page.textContent('output'),'123,456원');
 for(let i=0;i<3;i++){
 await page.click('[data-mode="'+i+'"]');

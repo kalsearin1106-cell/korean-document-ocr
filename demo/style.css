@@ -53,8 +53,14 @@ details{padding:16px 0;border-top:1px solid #ddd;margin-top:16px}
 summary{cursor:pointer;font-weight:700}
 details p{margin-top:12px}
 #hosting{margin:0 0 40px}
-[aria-busy=true] #status{animation:pulse 1s infinite alternate}
-@keyframes pulse{to{background:#333;color:white}}
+#progress{margin-top:18px;height:6px;border-radius:5px;background:#e6e6e6;overflow:hidden}
+#progress::before{content:"";display:block;width:38%;height:100%;border-radius:inherit;background:#282828;animation:travel 1.35s ease-in-out infinite alternate}
+#sample.reading{opacity:1;color:white;background:#222}
+#sample.reading::before{content:"";display:inline-block;width:14px;height:14px;border:2px solid #999;border-top-color:white;border-radius:50%;vertical-align:-3px;margin-right:8px;animation:spin .8s linear infinite}
+section:has(#progress:not([hidden])) #status{background:#222;color:white}
+section:has(#progress:not([hidden])) #stage{font-size:16px;padding:12px 0 20px;line-height:1.55}
+@keyframes travel{from{transform:translateX(-40%)}to{transform:translateX(205%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:890px){
 .workspace{grid-template-columns:1fr}
 .wrap{max-width:630px}
@@ -83,7 +89,7 @@ output{padding:8px 0 12px}
 dl div{padding:10px 0}
 }
 @media(max-width:355px){.tabs button{padding:5px}nav{gap:6px}nav b{display:none}}
-@media(prefers-reduced-motion:reduce){#status{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#progress::before,#sample.reading::before{animation:none}#progress::before{margin:auto}}
 
 .paper{height:382px;padding:12px;position:relative}
 #zoom{position:absolute;bottom:12px;right:12px;font-size:13px;background:white;border:1px solid #ccc;border-radius:8px;padding:7px 11px}
