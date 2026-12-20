@@ -20,7 +20,7 @@ function showPreview(text){
 }
 const $=id=>document.getElementById(id), tabs=[...document.querySelectorAll('[data-mode]')];
 let mode=0, cached;
-function state(label,info,match='판독 전'){
+function state(label,info,match='대기 중'){
   $('status').textContent=label;output.textContent=info;output.classList.toggle('amount',mode>=0&&match.includes('일치'));$('match').textContent=match;
   $('summary').hidden=mode===-1;
   $('condition').textContent=tabs[mode]?.textContent||'';
@@ -28,7 +28,7 @@ function state(label,info,match='판독 전'){
 }
 function lock(on){
   for(const control of [...tabs,file,clear,sample,zoom,$('switch')])control.disabled=on;
-  document.querySelector('.workspace').setAttribute('aria-busy',on);
+  document.querySelector('.tools').setAttribute('aria-busy',on);
 }
 const form=$('official');
 function original(show){
@@ -109,9 +109,28 @@ viewer.onclose=()=>{$('full').width=0};
 
 const audit=document.querySelector('#audit'),details=document.querySelector('#details');
 document.querySelector('#catalog').textContent=Object.values(catalog).join(' · ');
-const getReader=async()=>reader??=await createReader();
+let fileLabel='';
+function report(message){
+  output.textContent=fileLabel+message;
+}
+const getReader=async()=>{
+  if(!reader){
+    const previous=output.textContent;
+    report('판독 모델 준비 중');
+    reader=await createReader();
+    output.textContent=previous;
+  }
+  return reader;
+};
+function busy(active){
+  $('progress').hidden=!active;
+  sample.classList.toggle('reading',active);
+  sample.textContent=active?'판독 중':'예시 금액 읽기';
+  lock(active);
+}
 async function scan(image){
   if(!image){
+    report('보험료납입증명서에서 연간합계액을 읽고 있습니다.');
     const canvas=cached;
     const result=await inspectDocument(canvas,{getReader});
     return [result?.kind==='insurance'?result:{reason:'서식 확인 필요'}];
@@ -122,7 +141,7 @@ async function scan(image){
   const data=await image.arrayBuffer();
   const fingerprint=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data))).join('.');
   let rows;
-  if(pdf)rows=await readPdf(new Uint8Array(data),{getReader,preview,onPage:p=>{output.textContent=p.page+'쪽 확인 중…'}});
+  if(pdf)rows=await readPdf(new Uint8Array(data),{getReader,preview,onPage:p=>report('PDF '+p.page+'쪽 처리 완료')});
   else {
     if(!['image/jpeg','image/png'].includes(image.type))throw Error('PDF, JPG 또는 PNG를 선택하세요.');
     const bitmap=await createImageBitmap(image);
@@ -133,6 +152,7 @@ async function scan(image){
     const ctx=page.getContext('2d');
     ctx.fillStyle='#fff';ctx.fillRect(0,0,page.width,page.height);
     ctx.drawImage(bitmap,0,0,page.width,page.height);bitmap.close();
+    report('사진에서 서식과 금액을 확인하고 있습니다.');
     const result=await inspectDocument(page,{getReader});
     preview.width=page.width;preview.height=page.height;
     preview.getContext('2d').drawImage(page,0,0);
@@ -161,27 +181,33 @@ function show(row,multi){
   return [id,row.year?row.year+'년':'',label,amounts,row.reason||(row.status==='review'?'원본 확인':'')].filter(Boolean).join(' · ');
 }
 async function run(files){
-  lock(true);
   if(files[0]){mode=-1;cached=null}
   else if(!cached){mode=0;example()}
-  state('판독 중','모델을 준비하고 있습니다.');
+  busy(true);
+  state('판독 중','서류 준비 중','판독 중');
   details.replaceChildren();audit.textContent='';
   const rows=[];
   try{
+    // Paint feedback before synchronous canvas work starts.
+    if(!document.hidden)await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)));
     for(const [i,file] of files.entries()){
-      output.textContent=(i+1)+' / '+files.length+' 확인 중…';
+      fileLabel=files.length>1?'파일 '+(i+1)+' / '+files.length+' · ':'';
+      report(file?.type==='application/pdf'?'PDF 읽는 중':'서류 준비 중');
       try{for(const r of await scan(file))rows.push({...r,file:i+1})}
       catch(e){rows.push({file:i+1,reason:'판독 실패 · '+e.message})}
     }
+    if(mode>=0)$('match').textContent='대조 중';
+    const flags=auditDocuments(rows).filter(x=>/동일 파일|중복 가능성|금액 차이|서류 간/.test(x));
     const message=mode>=0?'':rows.map(r=>show(r,files.length>1)).join('\n');
     if(mode>=0){
       const value=rows[0]?.values?.[0];
       state(value==null?'확인 필요':'판독 완료',value==null?(rows[0].reason||'판독 보류'):value.toLocaleString('ko-KR')+'원',
         value==null?'확인 필요':value===123456?'123,456원과 일치':'불일치 · 원본 확인');
     }else state(rows.some(r=>r.reason||r.status==='review')?'확인 필요':'판독 완료',message);
-    const flags=auditDocuments(rows).filter(x=>/동일 파일|중복 가능성|금액 차이|서류 간/.test(x));
     if(flags.length)audit.textContent=flags.join('\n');
-  }finally{lock(false);file.value=''}
+  }catch{
+    state('확인 필요','판독을 완료하지 못했습니다. 서류를 다시 선택해 주세요.','확인 필요');
+  }finally{busy(false);file.value=''}
 }
 clear.onclick=()=>{
   clearPreview();
