@@ -67,7 +67,7 @@ Node.js 24와 Chrome에서 의존성을 설치한 뒤 다음 명령을 실행합
 ```sh
 node tests/demo.mjs
 node tools/pages.mjs
-node tests/demo.mjs https://kalsearin1106-cell.github.io/korean-document-ocr/
+node tests/demo.mjs undefined
 ```
 
 첫 번째와 세 번째 명령은 세 가지 가상 예시에서 금액과 대조 문구를 확인하고 화면 폭 320, 390, 768, 960, 1280px에서 가로 넘침을 점검합니다. 마지막 명령은 공개 사이트에 접속합니다. 두 번째 명령은 로컬 서버가 제공하는 파일과 라이선스만 scratch/site에 생성합니다. 배포는 빈 출력 폴더에서 빌드한 뒤 공개 저장소 gh-pages 브랜치의 루트를 사용합니다. 경로 변경은 정적 배포본에만 적용됩니다.

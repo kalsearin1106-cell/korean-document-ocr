@@ -25,9 +25,10 @@
         <div class="bar"><h2 id="original">원본 미리보기</h2>
         <div class="tabs" role="group" aria-label="보험료납입증명서 상태">
         <button data-mode="0" aria-pressed="true">기본</button><button data-mode="1" aria-pressed="false">저해상도</button><button data-mode="2" aria-pressed="false">구김</button></div></div>
-        <div class="paper"><canvas width="780" height="180" role="img" aria-label="가상 납부액 예시"></canvas><button id="zoom" hidden>원본 확대</button>
+        <div id="formbar"><strong>보험료납입증명서</strong><button id="switch" disabled>가상 작성본 보기</button></div>
+        <div class="paper"><img id="official" src="./assets/insurance.png" alt="소득세법 시행규칙 별지 제42호서식(1) 보험료납입증명서 공식 원본" fetchpriority="high"><canvas hidden role="img" aria-label="보험료납입증명서 가상 작성본"></canvas><button id="zoom" hidden>원본 확대</button>
           <span id="empty" hidden>예시를 고르거나 가상 서류를 선택하세요.</span></div>
-        <p id="caption" class="note"></p>
+        <p id="caption" class="note">공식 원본 · 소득세법 시행규칙 별지 제42호서식(1)</p>
         <div class="tools"><button id="sample" disabled>예시 금액 읽기</button>
         <label class="picker">PDF·사진 선택<input id="file" type="file" multiple accept="image/png,image/jpeg,application/pdf" aria-describedby="limits" disabled></label></div>
         <p class="note"><a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=164463411" target="_blank" rel="noopener noreferrer">서식 출처 · 소득세법 시행규칙 별지 제42호서식(1)</a></p><p class="note" id="limits">가상 서류만 사용하세요. PDF 최대 24MB · JPG, PNG 최대 12MB</p>

@@ -9,6 +9,7 @@ const clear=document.querySelector('#clear'),caption=document.querySelector('#ca
 const empty=document.querySelector('#empty');
 let reader;
 function clearPreview(){
+  form.hidden=true;$('formbar').hidden=true;
   $('evidence').hidden=true;crop.width=0;zoom.hidden=true;preview.width=0;preview.height=0;
   preview.hidden=true;empty.hidden=false;caption.textContent='';
 }
@@ -26,15 +27,27 @@ function state(label,info,match='판독 전'){
   for(const t of tabs)t.setAttribute('aria-pressed',Number(t.dataset.mode)===mode);
 }
 function lock(on){
-  for(const control of [...tabs,file,clear,sample,zoom])control.disabled=on;
+  for(const control of [...tabs,file,clear,sample,zoom,$('switch')])control.disabled=on;
   document.querySelector('.workspace').setAttribute('aria-busy',on);
 }
-const form=new Image();
-form.src='./assets/insurance.png';
+const form=$('official');
+function original(show){
+  form.hidden=!show;preview.hidden=show;
+  $('switch').textContent=show?'가상 작성본 보기':'공식 원본 보기';
+  caption.textContent=show?'공식 원본 · 소득세법 시행규칙 별지 제42호서식(1)':preview.getAttribute('aria-label');
+  $('evidence').hidden=show;
+  if(show){
+    state('공식 원본','예시 금액 읽기를 누르면 가상 작성본을 판독합니다.');
+    $('condition').textContent='빈 서식';
+    for(const tab of tabs)tab.setAttribute('aria-pressed','false');
+  }else state('실행 대기','예시 금액 읽기를 눌러 주세요.');
+}
+$('switch').onclick=()=>original(form.hidden);
+form.onclick=()=>zoom.click();
 const crop=$('crop'),zoom=$('zoom'),viewer=$('viewer');
 function example(){
   const page=document.createElement('canvas');
-  page.width=form.width;page.height=form.height;
+  page.width=form.naturalWidth;page.height=form.naturalHeight;
   const ctx=page.getContext('2d');
   ctx.drawImage(form,0,0);
   ctx.scale(page.width/820,page.height/1159);
@@ -78,6 +91,7 @@ function example(){
   crop.width=680;crop.height=92;
   crop.getContext('2d').drawImage(input,50*k,633*k,262*k,35*k,0,0,680,92);
   $('evidence').hidden=false;
+  $('formbar').hidden=false;form.hidden=true;$('switch').textContent='공식 원본 보기';
   showPreview('보험료납입증명서 · 가상 자료 · '+input.width+'px');
   state('실행 대기','예시 금액 읽기를 눌러 주세요.');
   details.replaceChildren();audit.textContent='';
@@ -85,8 +99,8 @@ function example(){
 }
 zoom.onclick=()=>{
   const full=$('full');
-  const source=cached??preview;
-  full.width=source.width;full.height=source.height;
+  const source=form.hidden?(cached??preview):form;
+  full.width=source.naturalWidth||source.width;full.height=source.naturalHeight||source.height;
   full.getContext('2d').drawImage(source,0,0);
   viewer.showModal();viewer.scrollTop=viewer.scrollLeft=0;
 };
@@ -174,12 +188,12 @@ clear.onclick=()=>{
   audit.textContent='';details.replaceChildren();file.value='';
   cached=null;mode=-1;state('실행 대기','예시를 실행하거나 가상 서류를 선택하세요.');
 };
-sample.onclick=()=>run([null]);
+sample.onclick=()=>{if(!form.hidden)original(false);run([null])};
 file.onchange=()=>{if(file.files.length)run([...file.files])};
 for(const tab of tabs)tab.onclick=()=>{mode=Number(tab.dataset.mode);example()};
 lock(true);
 try{
   await form.decode();
   await Promise.all([500,700].map(weight=>document.fonts.load(weight+' 36px Pretendard')));
-  example();
+  example();original(true);
 }finally{lock(false)}

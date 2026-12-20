@@ -10,11 +10,23 @@ try{
 const page=await browser.newPage({viewport:{width:1190,height:950}});
 page.on('pageerror',e=>console.log(e.message));page.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,200))});
 const bad=[];
-page.on('request',r=>{if(r.url().startsWith('http')&&(!r.url().startsWith(url)||r.method()!=='GET'||r.postDataBuffer()))bad.push(r.method())});
+page.on('request',r=>{if(r.url().startsWith('http')&&(!r.url().startsWith(new URL(".",url).href)||r.method()!=='GET'||r.postDataBuffer()))bad.push(r.method())});
 page.on('response',r=>{if(r.status()>=400)console.log(r.status(),r.url())});
 await page.goto(url,{timeout:60000});
 const wait=()=>page.waitForSelector('#sample:enabled',{timeout:90000});
 await wait();
+assert.ok(await page.locator('.paper #official').isVisible());
+assert.ok(await page.locator('#official').evaluate(img=>img.naturalWidth===1785));
+if(process.argv.includes('--capture'))await page.screenshot({path:'scratch/official.png'});
+await page.click('#zoom');
+assert.equal(await page.locator('#full').evaluate(c=>c.width),1785);
+await page.click('#close');
+await page.click('#switch');
+assert.ok(await page.locator('.paper canvas').isVisible());
+await page.click('#switch');
+assert.ok(await page.locator('.paper #official').isVisible());
+await page.click('#sample');await wait();
+assert.equal(await page.textContent('output'),'123,456원');
 for(let i=0;i<3;i++){
 await page.click('[data-mode="'+i+'"]');
 const snap=n=>!process.argv.includes('--capture')?null:page.screenshot({path:'scratch/frame'+(3*i+n)+'.png'});

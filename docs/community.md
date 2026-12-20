@@ -1,6 +1,6 @@
 # 브라우저에서 연말정산 증빙 금액을 읽는 한국어 OCR
 
-[설치 없이 체험하기](https://kalsearin1106-cell.github.io/korean-document-ocr/) · [GitHub](https://github.com/kalsearin1106-cell/korean-document-ocr) · [검증 데이터](../benchmarks/README.md)
+[설치 없이 체험하기](undefined) · [GitHub](https://github.com/kalsearin1106-cell/korean-document-ocr) · [검증 데이터](../benchmarks/README.md)
 
 흐릿하게 찍힌 영수증에서 218,429원을 213,429원으로 읽으면 어떻게 해야 할까요? 가로 460픽셀 합성 서류에서 실제로 발생한 오독입니다. 여섯 가지 보정 결과가 모두 같은 오답이었습니다. 이 사례를 계기로 작은 이미지에서 신경망 재판독을 제한했습니다. 같은 시험에서 오독 한 건이 사라졌고, 기존 정답 여섯 건도 보류됐습니다.
 

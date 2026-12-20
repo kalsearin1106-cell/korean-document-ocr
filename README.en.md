@@ -2,11 +2,13 @@
 
 **The local demo does not send your documents or results to external services. It never uses your inputs to train the models.**
 
-[**Try in your browser**](https://kalsearin1106-cell.github.io/korean-document-ocr/) · [한국어](README.md) · [Benchmarks](benchmarks/README.md) · [Project overview](docs/community.md)
+[**Try in your browser**](undefined) · [한국어](README.md) · [Benchmarks](benchmarks/README.md) · [Project overview](docs/community.md)
+
+The preview opens on the official blank insurance certificate. Click **가상 작성본 보기** for fictional entries or **공식 원본 보기** for the original form.
 
 Choose **기본** (original), **저해상도** (low resolution) or **구김** (fold shadow), then click **예시 금액 읽기**. Compare the recognized amount with the 123,456 KRW reference. No installation, document or account required.
 
-[![Three browser OCR runs on the same synthetic medical payment](docs/demo.gif)](https://kalsearin1106-cell.github.io/korean-document-ocr/)
+[![Three browser OCR runs on the same synthetic medical payment](docs/demo.gif)](undefined)
 
 These are browser captures with edited timing. The demo reads an entire [insurance certificate](https://www.law.go.kr/LSW/flDownload.do?flSeq=164463411) populated with fictional data. Compare the magnified annual total with the OCR result. The simulated variations use downsampling to 960 pixels wide or a crease shadow. The full-page benchmarks below use different inputs. GitHub Pages serves the code and models and [logs visitor IP addresses](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages). Use synthetic files only.
 

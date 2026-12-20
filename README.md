@@ -2,11 +2,13 @@
 
 **선택한 문서와 판독 결과를 외부로 전송하지 않습니다. 사용자 자료를 모델 학습에 쓰지 않습니다.**
 
-[**설치 없이 체험하기**](https://kalsearin1106-cell.github.io/korean-document-ocr/)　·　[English](README.en.md)　·　[검증 보고서](benchmarks/README.md)　·　[프로젝트 소개](docs/community.md)
+[**설치 없이 체험하기**](undefined)　·　[English](README.en.md)　·　[검증 보고서](benchmarks/README.md)　·　[프로젝트 소개](docs/community.md)
+
+첫 화면의 **원본 미리보기**에서 보험료납입증명서 공식 빈 서식을 확인하세요. **가상 작성본 보기**와 **공식 원본 보기**로 같은 서식을 비교할 수 있습니다.
 
 **기본 · 저해상도 · 구김** 중 하나를 선택하고 **예시 금액 읽기**를 누르세요. 파일이나 계정 없이 보험료납입증명서의 연간합계액을 읽고 정답과 대조할 수 있습니다.
 
-[![브라우저에서 가상 보험료 123,456원을 세 조건으로 판독하는 화면](docs/demo.gif)](https://kalsearin1106-cell.github.io/korean-document-ocr/)
+[![브라우저에서 가상 보험료 123,456원을 세 조건으로 판독하는 화면](docs/demo.gif)](undefined)
 
 실제 화면을 캡처한 GIF입니다. 재생 간격은 시연용입니다. 예시는 [소득세법 시행규칙 별지 제42호서식(1)](https://www.law.go.kr/LSW/flDownload.do?flSeq=164463411)에 가상 자료를 채운 전체 페이지입니다. 원본 확대와 ㉑ 연간합계액 부분을 확인하세요. 저해상도는 가로 960px로 축소하고 구김은 접힘 그림자를 모사합니다. 전체 서류를 대상으로 한 검증 결과는 아래 표에서 확인하세요.
 

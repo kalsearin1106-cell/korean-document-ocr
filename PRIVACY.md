@@ -4,7 +4,7 @@
 
 ## 공개 데모
 
-[GitHub Pages 데모](https://kalsearin1106-cell.github.io/korean-document-ocr/)는 접속 시 화면과 코드, 보험료납입증명서의 빈 양식을, 판독할 때 필요한 모델과 모듈을 같은 사이트에서 내려받습니다. [GitHub의 안내](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)에 따르면 방문자의 IP 주소가 보안 목적으로 기록됩니다. 선택한 파일과 판독 결과를 서버로 보내는 기능은 없습니다. 로그인이나 분석 도구도 사용하지 않습니다. 데모에는 가상 자료만 사용하세요.
+[GitHub Pages 데모](undefined)는 접속 시 화면과 코드, 보험료납입증명서의 빈 양식을, 판독할 때 필요한 모델과 모듈을 같은 사이트에서 내려받습니다. [GitHub의 안내](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)에 따르면 방문자의 IP 주소가 보안 목적으로 기록됩니다. 선택한 파일과 판독 결과를 서버로 보내는 기능은 없습니다. 로그인이나 분석 도구도 사용하지 않습니다. 데모에는 가상 자료만 사용하세요.
 
 공개 주소에서 기본·저해상도·구김 예시, 합성 JPEG와 18쪽 합성 PDF를 Chrome으로 시험했습니다. 앱에서 관찰된 HTTP 요청은 해당 사이트의 정적 파일 GET뿐이었습니다. 로컬 버전의 통신 검사 JSON은 아래 절차로 별도 생성합니다. 웹 호스팅과 연결하지 않고 사용하려면 로컬 설치 후 네트워크를 끊고 실행하세요.
 
