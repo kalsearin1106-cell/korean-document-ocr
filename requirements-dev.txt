@@ -1,0 +1,7 @@
+# Optional synthetic data, evaluation and CPU training. No Python is needed for inference.
+numpy==2.5.5
+Pillow==13.0.0
+pypdfium2==5.15.2
+pypdf==6.21.4
+reportlab==4.4.9
+torch==2.10.0

@@ -1,0 +1,368 @@
+{
+  "setup": "Synthetic full-page images, internal paired comparison, default vs context=false",
+  "conditions": "Phone-like blur and distortion, folds, blank cells next to printed amounts",
+  "development": "phone-fonts",
+  "distinctPerFont": "camera-blind",
+  "camera": {
+    "pages": 432,
+    "identified": 432,
+    "amounts": 288,
+    "controlExact": 233,
+    "exact": 237,
+    "newlyRecovered": 4,
+    "unread": 51,
+    "blankHeld": 144,
+    "wrong": 0,
+    "falseAmount": 0
+  },
+  "cohorts": {
+    "camera-check": {
+      "phone": {
+        "pages": 48,
+        "identified": 48,
+        "amounts": 48,
+        "controlExact": 34,
+        "exact": 34,
+        "newlyRecovered": 0,
+        "unread": 14,
+        "blankHeld": 0,
+        "wrong": 0,
+        "falseAmount": 0
+      },
+      "phoneBlank": {
+        "pages": 48,
+        "identified": 48,
+        "amounts": 0,
+        "controlExact": 0,
+        "exact": 0,
+        "newlyRecovered": 0,
+        "unread": 0,
+        "blankHeld": 48,
+        "wrong": 0,
+        "falseAmount": 0
+      },
+      "phoneFold": {
+        "pages": 48,
+        "identified": 48,
+        "amounts": 48,
+        "controlExact": 42,
+        "exact": 43,
+        "newlyRecovered": 1,
+        "unread": 5,
+        "blankHeld": 0,
+        "wrong": 0,
+        "falseAmount": 0
+      }
+    },
+    "camera-blind": {
+      "phone": {
+        "pages": 48,
+        "identified": 48,
+        "amounts": 48,
+        "controlExact": 36,
+        "exact": 36,
+        "newlyRecovered": 0,
+        "unread": 12,
+        "blankHeld": 0,
+        "wrong": 0,
+        "falseAmount": 0
+      },
+      "phoneBlank": {
+        "pages": 48,
+        "identified": 48,
+        "amounts": 0,
+        "controlExact": 0,
+        "exact": 0,
+        "newlyRecovered": 0,
+        "unread": 0,
+        "blankHeld": 48,
+        "wrong": 0,
+        "falseAmount": 0
+      },
+      "phoneFold": {
+        "pages": 48,
+        "identified": 48,
+        "amounts": 48,
+        "controlExact": 41,
+        "exact": 43,
+        "newlyRecovered": 2,
+        "unread": 5,
+        "blankHeld": 0,
+        "wrong": 0,
+        "falseAmount": 0
+      }
+    },
+    "phone-fonts": {
+      "clean": {
+        "pages": 48,
+        "identified": 48,
+        "amounts": 48,
+        "controlExact": 45,
+        "exact": 45,
+        "newlyRecovered": 0,
+        "unread": 3,
+        "blankHeld": 0,
+        "wrong": 0,
+        "falseAmount": 0
+      },
+      "foldLow": {
+        "pages": 96,
+        "identified": 96,
+        "amounts": 96,
+        "controlExact": 96,
+        "exact": 96,
+        "newlyRecovered": 0,
+        "unread": 0,
+        "blankHeld": 0,
+        "wrong": 0,
+        "falseAmount": 0
+      },
+      "phone": {
+        "pages": 48,
+        "identified": 48,
+        "amounts": 48,
+        "controlExact": 41,
+        "exact": 42,
+        "newlyRecovered": 1,
+        "unread": 6,
+        "blankHeld": 0,
+        "wrong": 0,
+        "falseAmount": 0
+      },
+      "phoneBlank": {
+        "pages": 48,
+        "identified": 48,
+        "amounts": 0,
+        "controlExact": 0,
+        "exact": 0,
+        "newlyRecovered": 0,
+        "unread": 0,
+        "blankHeld": 48,
+        "wrong": 0,
+        "falseAmount": 0
+      },
+      "phoneFold": {
+        "pages": 48,
+        "identified": 48,
+        "amounts": 48,
+        "controlExact": 39,
+        "exact": 39,
+        "newlyRecovered": 0,
+        "unread": 9,
+        "blankHeld": 0,
+        "wrong": 0,
+        "falseAmount": 0
+      }
+    }
+  },
+  "by_kind": {
+    "card": {
+      "pages": 54,
+      "identified": 54,
+      "amounts": 36,
+      "controlExact": 15,
+      "exact": 16,
+      "newlyRecovered": 1,
+      "unread": 20,
+      "blankHeld": 18,
+      "wrong": 0,
+      "falseAmount": 0
+    },
+    "insurance": {
+      "pages": 54,
+      "identified": 54,
+      "amounts": 36,
+      "controlExact": 30,
+      "exact": 31,
+      "newlyRecovered": 1,
+      "unread": 5,
+      "blankHeld": 18,
+      "wrong": 0,
+      "falseAmount": 0
+    },
+    "lease_loan": {
+      "pages": 54,
+      "identified": 54,
+      "amounts": 36,
+      "controlExact": 34,
+      "exact": 34,
+      "newlyRecovered": 0,
+      "unread": 2,
+      "blankHeld": 18,
+      "wrong": 0,
+      "falseAmount": 0
+    },
+    "mortgage": {
+      "pages": 54,
+      "identified": 54,
+      "amounts": 36,
+      "controlExact": 26,
+      "exact": 27,
+      "newlyRecovered": 1,
+      "unread": 9,
+      "blankHeld": 18,
+      "wrong": 0,
+      "falseAmount": 0
+    },
+    "rent_paid": {
+      "pages": 54,
+      "identified": 54,
+      "amounts": 36,
+      "controlExact": 29,
+      "exact": 30,
+      "newlyRecovered": 1,
+      "unread": 6,
+      "blankHeld": 18,
+      "wrong": 0,
+      "falseAmount": 0
+    },
+    "retire": {
+      "pages": 54,
+      "identified": 54,
+      "amounts": 36,
+      "controlExact": 32,
+      "exact": 32,
+      "newlyRecovered": 0,
+      "unread": 4,
+      "blankHeld": 18,
+      "wrong": 0,
+      "falseAmount": 0
+    },
+    "savings": {
+      "pages": 54,
+      "identified": 54,
+      "amounts": 36,
+      "controlExact": 33,
+      "exact": 33,
+      "newlyRecovered": 0,
+      "unread": 3,
+      "blankHeld": 18,
+      "wrong": 0,
+      "falseAmount": 0
+    },
+    "smallbiz": {
+      "pages": 54,
+      "identified": 54,
+      "amounts": 36,
+      "controlExact": 34,
+      "exact": 34,
+      "newlyRecovered": 0,
+      "unread": 2,
+      "blankHeld": 18,
+      "wrong": 0,
+      "falseAmount": 0
+    }
+  },
+  "by_font": {
+    "Caladea": {
+      "pages": 72,
+      "identified": 72,
+      "amounts": 48,
+      "controlExact": 33,
+      "exact": 34,
+      "newlyRecovered": 1,
+      "unread": 14,
+      "blankHeld": 24,
+      "wrong": 0,
+      "falseAmount": 0
+    },
+    "Carlito": {
+      "pages": 72,
+      "identified": 72,
+      "amounts": 48,
+      "controlExact": 37,
+      "exact": 37,
+      "newlyRecovered": 0,
+      "unread": 11,
+      "blankHeld": 24,
+      "wrong": 0,
+      "falseAmount": 0
+    },
+    "Lato": {
+      "pages": 72,
+      "identified": 72,
+      "amounts": 48,
+      "controlExact": 38,
+      "exact": 39,
+      "newlyRecovered": 1,
+      "unread": 9,
+      "blankHeld": 24,
+      "wrong": 0,
+      "falseAmount": 0
+    },
+    "NanumGothic": {
+      "pages": 72,
+      "identified": 72,
+      "amounts": 48,
+      "controlExact": 45,
+      "exact": 45,
+      "newlyRecovered": 0,
+      "unread": 3,
+      "blankHeld": 24,
+      "wrong": 0,
+      "falseAmount": 0
+    },
+    "NanumMyeongjo": {
+      "pages": 72,
+      "identified": 72,
+      "amounts": 48,
+      "controlExact": 35,
+      "exact": 37,
+      "newlyRecovered": 2,
+      "unread": 11,
+      "blankHeld": 24,
+      "wrong": 0,
+      "falseAmount": 0
+    },
+    "Pretendard": {
+      "pages": 72,
+      "identified": 72,
+      "amounts": 48,
+      "controlExact": 45,
+      "exact": 45,
+      "newlyRecovered": 0,
+      "unread": 3,
+      "blankHeld": 24,
+      "wrong": 0,
+      "falseAmount": 0
+    }
+  },
+  "by_variant": {
+    "phone": {
+      "pages": 144,
+      "identified": 144,
+      "amounts": 144,
+      "controlExact": 111,
+      "exact": 112,
+      "newlyRecovered": 1,
+      "unread": 32,
+      "blankHeld": 0,
+      "wrong": 0,
+      "falseAmount": 0
+    },
+    "phoneBlank": {
+      "pages": 144,
+      "identified": 144,
+      "amounts": 0,
+      "controlExact": 0,
+      "exact": 0,
+      "newlyRecovered": 0,
+      "unread": 0,
+      "blankHeld": 144,
+      "wrong": 0,
+      "falseAmount": 0
+    },
+    "phoneFold": {
+      "pages": 144,
+      "identified": 144,
+      "amounts": 144,
+      "controlExact": 122,
+      "exact": 125,
+      "newlyRecovered": 3,
+      "unread": 19,
+      "blankHeld": 0,
+      "wrong": 0,
+      "falseAmount": 0
+    }
+  }
+}

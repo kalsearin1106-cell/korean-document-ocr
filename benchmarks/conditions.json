@@ -1,0 +1,1188 @@
+{
+  "phone-fonts": {
+    "byCondition": {
+      "clean": {
+        "pages": 48,
+        "identified": 48,
+        "exact": 45,
+        "miss": 3,
+        "wrong": 0,
+        "held": 0,
+        "falseAmount": 0
+      },
+      "foldLow": {
+        "pages": 96,
+        "identified": 96,
+        "exact": 96,
+        "miss": 0,
+        "wrong": 0,
+        "held": 0,
+        "falseAmount": 0
+      },
+      "phone": {
+        "pages": 48,
+        "identified": 48,
+        "exact": 42,
+        "miss": 6,
+        "wrong": 0,
+        "held": 0,
+        "falseAmount": 0
+      },
+      "phoneFold": {
+        "pages": 48,
+        "identified": 48,
+        "exact": 39,
+        "miss": 9,
+        "wrong": 0,
+        "held": 0,
+        "falseAmount": 0
+      },
+      "phoneBlank": {
+        "pages": 48,
+        "identified": 48,
+        "exact": 0,
+        "miss": 0,
+        "wrong": 0,
+        "held": 48,
+        "falseAmount": 0
+      }
+    },
+    "byForm": {
+      "rent_paid": {
+        "pages": 36,
+        "identified": 36,
+        "exact": 28,
+        "miss": 2,
+        "wrong": 0,
+        "held": 6,
+        "falseAmount": 0
+      },
+      "lease_loan": {
+        "pages": 36,
+        "identified": 36,
+        "exact": 29,
+        "miss": 1,
+        "wrong": 0,
+        "held": 6,
+        "falseAmount": 0
+      },
+      "retire": {
+        "pages": 36,
+        "identified": 36,
+        "exact": 29,
+        "miss": 1,
+        "wrong": 0,
+        "held": 6,
+        "falseAmount": 0
+      },
+      "card": {
+        "pages": 36,
+        "identified": 36,
+        "exact": 21,
+        "miss": 9,
+        "wrong": 0,
+        "held": 6,
+        "falseAmount": 0
+      },
+      "insurance": {
+        "pages": 36,
+        "identified": 36,
+        "exact": 30,
+        "miss": 0,
+        "wrong": 0,
+        "held": 6,
+        "falseAmount": 0
+      },
+      "savings": {
+        "pages": 36,
+        "identified": 36,
+        "exact": 27,
+        "miss": 3,
+        "wrong": 0,
+        "held": 6,
+        "falseAmount": 0
+      },
+      "smallbiz": {
+        "pages": 36,
+        "identified": 36,
+        "exact": 30,
+        "miss": 0,
+        "wrong": 0,
+        "held": 6,
+        "falseAmount": 0
+      },
+      "mortgage": {
+        "pages": 36,
+        "identified": 36,
+        "exact": 28,
+        "miss": 2,
+        "wrong": 0,
+        "held": 6,
+        "falseAmount": 0
+      }
+    },
+    "byFont": {
+      "Pretendard": {
+        "pages": 48,
+        "identified": 48,
+        "exact": 39,
+        "miss": 1,
+        "wrong": 0,
+        "held": 8,
+        "falseAmount": 0
+      },
+      "NanumGothic": {
+        "pages": 48,
+        "identified": 48,
+        "exact": 38,
+        "miss": 2,
+        "wrong": 0,
+        "held": 8,
+        "falseAmount": 0
+      },
+      "Carlito": {
+        "pages": 48,
+        "identified": 48,
+        "exact": 37,
+        "miss": 3,
+        "wrong": 0,
+        "held": 8,
+        "falseAmount": 0
+      },
+      "NanumMyeongjo": {
+        "pages": 48,
+        "identified": 48,
+        "exact": 36,
+        "miss": 4,
+        "wrong": 0,
+        "held": 8,
+        "falseAmount": 0
+      },
+      "Lato": {
+        "pages": 48,
+        "identified": 48,
+        "exact": 37,
+        "miss": 3,
+        "wrong": 0,
+        "held": 8,
+        "falseAmount": 0
+      },
+      "Caladea": {
+        "pages": 48,
+        "identified": 48,
+        "exact": 35,
+        "miss": 5,
+        "wrong": 0,
+        "held": 8,
+        "falseAmount": 0
+      }
+    },
+    "neural": {
+      "pages": 20,
+      "identified": 20,
+      "exact": 20,
+      "miss": 0,
+      "wrong": 0,
+      "held": 0,
+      "falseAmount": 0
+    },
+    "context": {
+      "pages": 1,
+      "identified": 1,
+      "exact": 1,
+      "miss": 0,
+      "wrong": 0,
+      "held": 0,
+      "falseAmount": 0
+    }
+  },
+  "camera-check": {
+    "byCondition": {
+      "phone": {
+        "pages": 48,
+        "identified": 48,
+        "exact": 34,
+        "miss": 14,
+        "wrong": 0,
+        "held": 0,
+        "falseAmount": 0
+      },
+      "phoneFold": {
+        "pages": 48,
+        "identified": 48,
+        "exact": 43,
+        "miss": 5,
+        "wrong": 0,
+        "held": 0,
+        "falseAmount": 0
+      },
+      "phoneBlank": {
+        "pages": 48,
+        "identified": 48,
+        "exact": 0,
+        "miss": 0,
+        "wrong": 0,
+        "held": 48,
+        "falseAmount": 0
+      }
+    },
+    "byForm": {
+      "rent_paid": {
+        "pages": 18,
+        "identified": 18,
+        "exact": 9,
+        "miss": 3,
+        "wrong": 0,
+        "held": 6,
+        "falseAmount": 0
+      },
+      "lease_loan": {
+        "pages": 18,
+        "identified": 18,
+        "exact": 11,
+        "miss": 1,
+        "wrong": 0,
+        "held": 6,
+        "falseAmount": 0
+      },
+      "retire": {
+        "pages": 18,
+        "identified": 18,
+        "exact": 11,
+        "miss": 1,
+        "wrong": 0,
+        "held": 6,
+        "falseAmount": 0
+      },
+      "card": {
+        "pages": 18,
+        "identified": 18,
+        "exact": 3,
+        "miss": 9,
+        "wrong": 0,
+        "held": 6,
+        "falseAmount": 0
+      },
+      "insurance": {
+        "pages": 18,
+        "identified": 18,
+        "exact": 9,
+        "miss": 3,
+        "wrong": 0,
+        "held": 6,
+        "falseAmount": 0
+      },
+      "savings": {
+        "pages": 18,
+        "identified": 18,
+        "exact": 12,
+        "miss": 0,
+        "wrong": 0,
+        "held": 6,
+        "falseAmount": 0
+      },
+      "smallbiz": {
+        "pages": 18,
+        "identified": 18,
+        "exact": 12,
+        "miss": 0,
+        "wrong": 0,
+        "held": 6,
+        "falseAmount": 0
+      },
+      "mortgage": {
+        "pages": 18,
+        "identified": 18,
+        "exact": 10,
+        "miss": 2,
+        "wrong": 0,
+        "held": 6,
+        "falseAmount": 0
+      }
+    },
+    "byFont": {
+      "Pretendard": {
+        "pages": 24,
+        "identified": 24,
+        "exact": 15,
+        "miss": 1,
+        "wrong": 0,
+        "held": 8,
+        "falseAmount": 0
+      },
+      "NanumGothic": {
+        "pages": 24,
+        "identified": 24,
+        "exact": 15,
+        "miss": 1,
+        "wrong": 0,
+        "held": 8,
+        "falseAmount": 0
+      },
+      "Carlito": {
+        "pages": 24,
+        "identified": 24,
+        "exact": 12,
+        "miss": 4,
+        "wrong": 0,
+        "held": 8,
+        "falseAmount": 0
+      },
+      "NanumMyeongjo": {
+        "pages": 24,
+        "identified": 24,
+        "exact": 11,
+        "miss": 5,
+        "wrong": 0,
+        "held": 8,
+        "falseAmount": 0
+      },
+      "Lato": {
+        "pages": 24,
+        "identified": 24,
+        "exact": 13,
+        "miss": 3,
+        "wrong": 0,
+        "held": 8,
+        "falseAmount": 0
+      },
+      "Caladea": {
+        "pages": 24,
+        "identified": 24,
+        "exact": 11,
+        "miss": 5,
+        "wrong": 0,
+        "held": 8,
+        "falseAmount": 0
+      }
+    },
+    "neural": {
+      "pages": 26,
+      "identified": 26,
+      "exact": 26,
+      "miss": 0,
+      "wrong": 0,
+      "held": 0,
+      "falseAmount": 0
+    },
+    "context": {
+      "pages": 1,
+      "identified": 1,
+      "exact": 1,
+      "miss": 0,
+      "wrong": 0,
+      "held": 0,
+      "falseAmount": 0
+    }
+  },
+  "camera-blind": {
+    "byCondition": {
+      "phone": {
+        "pages": 48,
+        "identified": 48,
+        "exact": 36,
+        "miss": 12,
+        "wrong": 0,
+        "held": 0,
+        "falseAmount": 0
+      },
+      "phoneFold": {
+        "pages": 48,
+        "identified": 48,
+        "exact": 43,
+        "miss": 5,
+        "wrong": 0,
+        "held": 0,
+        "falseAmount": 0
+      },
+      "phoneBlank": {
+        "pages": 48,
+        "identified": 48,
+        "exact": 0,
+        "miss": 0,
+        "wrong": 0,
+        "held": 48,
+        "falseAmount": 0
+      }
+    },
+    "byForm": {
+      "rent_paid": {
+        "pages": 18,
+        "identified": 18,
+        "exact": 10,
+        "miss": 2,
+        "wrong": 0,
+        "held": 6,
+        "falseAmount": 0
+      },
+      "lease_loan": {
+        "pages": 18,
+        "identified": 18,
+        "exact": 12,
+        "miss": 0,
+        "wrong": 0,
+        "held": 6,
+        "falseAmount": 0
+      },
+      "retire": {
+        "pages": 18,
+        "identified": 18,
+        "exact": 10,
+        "miss": 2,
+        "wrong": 0,
+        "held": 6,
+        "falseAmount": 0
+      },
+      "card": {
+        "pages": 18,
+        "identified": 18,
+        "exact": 10,
+        "miss": 2,
+        "wrong": 0,
+        "held": 6,
+        "falseAmount": 0
+      },
+      "insurance": {
+        "pages": 18,
+        "identified": 18,
+        "exact": 10,
+        "miss": 2,
+        "wrong": 0,
+        "held": 6,
+        "falseAmount": 0
+      },
+      "savings": {
+        "pages": 18,
+        "identified": 18,
+        "exact": 10,
+        "miss": 2,
+        "wrong": 0,
+        "held": 6,
+        "falseAmount": 0
+      },
+      "smallbiz": {
+        "pages": 18,
+        "identified": 18,
+        "exact": 10,
+        "miss": 2,
+        "wrong": 0,
+        "held": 6,
+        "falseAmount": 0
+      },
+      "mortgage": {
+        "pages": 18,
+        "identified": 18,
+        "exact": 7,
+        "miss": 5,
+        "wrong": 0,
+        "held": 6,
+        "falseAmount": 0
+      }
+    },
+    "byFont": {
+      "Pretendard": {
+        "pages": 24,
+        "identified": 24,
+        "exact": 15,
+        "miss": 1,
+        "wrong": 0,
+        "held": 8,
+        "falseAmount": 0
+      },
+      "NanumGothic": {
+        "pages": 24,
+        "identified": 24,
+        "exact": 16,
+        "miss": 0,
+        "wrong": 0,
+        "held": 8,
+        "falseAmount": 0
+      },
+      "Carlito": {
+        "pages": 24,
+        "identified": 24,
+        "exact": 11,
+        "miss": 5,
+        "wrong": 0,
+        "held": 8,
+        "falseAmount": 0
+      },
+      "NanumMyeongjo": {
+        "pages": 24,
+        "identified": 24,
+        "exact": 13,
+        "miss": 3,
+        "wrong": 0,
+        "held": 8,
+        "falseAmount": 0
+      },
+      "Lato": {
+        "pages": 24,
+        "identified": 24,
+        "exact": 12,
+        "miss": 4,
+        "wrong": 0,
+        "held": 8,
+        "falseAmount": 0
+      },
+      "Caladea": {
+        "pages": 24,
+        "identified": 24,
+        "exact": 12,
+        "miss": 4,
+        "wrong": 0,
+        "held": 8,
+        "falseAmount": 0
+      }
+    },
+    "neural": {
+      "pages": 28,
+      "identified": 28,
+      "exact": 28,
+      "miss": 0,
+      "wrong": 0,
+      "held": 0,
+      "falseAmount": 0
+    },
+    "context": {
+      "pages": 2,
+      "identified": 2,
+      "exact": 2,
+      "miss": 0,
+      "wrong": 0,
+      "held": 0,
+      "falseAmount": 0
+    }
+  },
+  "fold-check": {
+    "byCondition": {
+      "foldLow": {
+        "pages": 128,
+        "identified": 128,
+        "exact": 127,
+        "miss": 1,
+        "wrong": 0,
+        "held": 0,
+        "falseAmount": 0
+      },
+      "foldBlank": {
+        "pages": 32,
+        "identified": 32,
+        "exact": 0,
+        "miss": 0,
+        "wrong": 0,
+        "held": 32,
+        "falseAmount": 0
+      }
+    },
+    "byForm": {
+      "rent_paid": {
+        "pages": 20,
+        "identified": 20,
+        "exact": 16,
+        "miss": 0,
+        "wrong": 0,
+        "held": 4,
+        "falseAmount": 0
+      },
+      "lease_loan": {
+        "pages": 20,
+        "identified": 20,
+        "exact": 16,
+        "miss": 0,
+        "wrong": 0,
+        "held": 4,
+        "falseAmount": 0
+      },
+      "retire": {
+        "pages": 20,
+        "identified": 20,
+        "exact": 16,
+        "miss": 0,
+        "wrong": 0,
+        "held": 4,
+        "falseAmount": 0
+      },
+      "card": {
+        "pages": 20,
+        "identified": 20,
+        "exact": 16,
+        "miss": 0,
+        "wrong": 0,
+        "held": 4,
+        "falseAmount": 0
+      },
+      "insurance": {
+        "pages": 20,
+        "identified": 20,
+        "exact": 16,
+        "miss": 0,
+        "wrong": 0,
+        "held": 4,
+        "falseAmount": 0
+      },
+      "savings": {
+        "pages": 20,
+        "identified": 20,
+        "exact": 16,
+        "miss": 0,
+        "wrong": 0,
+        "held": 4,
+        "falseAmount": 0
+      },
+      "smallbiz": {
+        "pages": 20,
+        "identified": 20,
+        "exact": 16,
+        "miss": 0,
+        "wrong": 0,
+        "held": 4,
+        "falseAmount": 0
+      },
+      "mortgage": {
+        "pages": 20,
+        "identified": 20,
+        "exact": 15,
+        "miss": 1,
+        "wrong": 0,
+        "held": 4,
+        "falseAmount": 0
+      }
+    },
+    "byFont": {
+      "Pretendard": {
+        "pages": 160,
+        "identified": 160,
+        "exact": 127,
+        "miss": 1,
+        "wrong": 0,
+        "held": 32,
+        "falseAmount": 0
+      }
+    },
+    "neural": {
+      "pages": 0,
+      "identified": 0,
+      "exact": 0,
+      "miss": 0,
+      "wrong": 0,
+      "held": 0,
+      "falseAmount": 0
+    },
+    "context": {
+      "pages": 0,
+      "identified": 0,
+      "exact": 0,
+      "miss": 0,
+      "wrong": 0,
+      "held": 0,
+      "falseAmount": 0
+    }
+  },
+  "fold-reserve": {
+    "byCondition": {
+      "foldLow": {
+        "pages": 96,
+        "identified": 96,
+        "exact": 96,
+        "miss": 0,
+        "wrong": 0,
+        "held": 0,
+        "falseAmount": 0
+      },
+      "foldBlank": {
+        "pages": 48,
+        "identified": 48,
+        "exact": 0,
+        "miss": 0,
+        "wrong": 0,
+        "held": 48,
+        "falseAmount": 0
+      }
+    },
+    "byForm": {
+      "rent_paid": {
+        "pages": 18,
+        "identified": 18,
+        "exact": 12,
+        "miss": 0,
+        "wrong": 0,
+        "held": 6,
+        "falseAmount": 0
+      },
+      "lease_loan": {
+        "pages": 18,
+        "identified": 18,
+        "exact": 12,
+        "miss": 0,
+        "wrong": 0,
+        "held": 6,
+        "falseAmount": 0
+      },
+      "retire": {
+        "pages": 18,
+        "identified": 18,
+        "exact": 12,
+        "miss": 0,
+        "wrong": 0,
+        "held": 6,
+        "falseAmount": 0
+      },
+      "card": {
+        "pages": 18,
+        "identified": 18,
+        "exact": 12,
+        "miss": 0,
+        "wrong": 0,
+        "held": 6,
+        "falseAmount": 0
+      },
+      "insurance": {
+        "pages": 18,
+        "identified": 18,
+        "exact": 12,
+        "miss": 0,
+        "wrong": 0,
+        "held": 6,
+        "falseAmount": 0
+      },
+      "savings": {
+        "pages": 18,
+        "identified": 18,
+        "exact": 12,
+        "miss": 0,
+        "wrong": 0,
+        "held": 6,
+        "falseAmount": 0
+      },
+      "smallbiz": {
+        "pages": 18,
+        "identified": 18,
+        "exact": 12,
+        "miss": 0,
+        "wrong": 0,
+        "held": 6,
+        "falseAmount": 0
+      },
+      "mortgage": {
+        "pages": 18,
+        "identified": 18,
+        "exact": 12,
+        "miss": 0,
+        "wrong": 0,
+        "held": 6,
+        "falseAmount": 0
+      }
+    },
+    "byFont": {
+      "Pretendard": {
+        "pages": 24,
+        "identified": 24,
+        "exact": 16,
+        "miss": 0,
+        "wrong": 0,
+        "held": 8,
+        "falseAmount": 0
+      },
+      "NanumGothic": {
+        "pages": 24,
+        "identified": 24,
+        "exact": 16,
+        "miss": 0,
+        "wrong": 0,
+        "held": 8,
+        "falseAmount": 0
+      },
+      "Carlito": {
+        "pages": 24,
+        "identified": 24,
+        "exact": 16,
+        "miss": 0,
+        "wrong": 0,
+        "held": 8,
+        "falseAmount": 0
+      },
+      "NanumMyeongjo": {
+        "pages": 24,
+        "identified": 24,
+        "exact": 16,
+        "miss": 0,
+        "wrong": 0,
+        "held": 8,
+        "falseAmount": 0
+      },
+      "Lato": {
+        "pages": 24,
+        "identified": 24,
+        "exact": 16,
+        "miss": 0,
+        "wrong": 0,
+        "held": 8,
+        "falseAmount": 0
+      },
+      "Caladea": {
+        "pages": 24,
+        "identified": 24,
+        "exact": 16,
+        "miss": 0,
+        "wrong": 0,
+        "held": 8,
+        "falseAmount": 0
+      }
+    },
+    "neural": {
+      "pages": 2,
+      "identified": 2,
+      "exact": 2,
+      "miss": 0,
+      "wrong": 0,
+      "held": 0,
+      "falseAmount": 0
+    },
+    "context": {
+      "pages": 0,
+      "identified": 0,
+      "exact": 0,
+      "miss": 0,
+      "wrong": 0,
+      "held": 0,
+      "falseAmount": 0
+    }
+  },
+  "recovery-test": {
+    "byCondition": {
+      "low460": {
+        "pages": 64,
+        "identified": 64,
+        "exact": 62,
+        "miss": 2,
+        "wrong": 0,
+        "held": 0,
+        "falseAmount": 0
+      },
+      "low540": {
+        "pages": 64,
+        "identified": 64,
+        "exact": 61,
+        "miss": 3,
+        "wrong": 0,
+        "held": 0,
+        "falseAmount": 0
+      },
+      "low720": {
+        "pages": 64,
+        "identified": 64,
+        "exact": 64,
+        "miss": 0,
+        "wrong": 0,
+        "held": 0,
+        "falseAmount": 0
+      },
+      "fold": {
+        "pages": 64,
+        "identified": 64,
+        "exact": 64,
+        "miss": 0,
+        "wrong": 0,
+        "held": 0,
+        "falseAmount": 0
+      },
+      "foldTilt": {
+        "pages": 64,
+        "identified": 64,
+        "exact": 64,
+        "miss": 0,
+        "wrong": 0,
+        "held": 0,
+        "falseAmount": 0
+      },
+      "foldLow": {
+        "pages": 64,
+        "identified": 64,
+        "exact": 63,
+        "miss": 1,
+        "wrong": 0,
+        "held": 0,
+        "falseAmount": 0
+      },
+      "foldBlank": {
+        "pages": 64,
+        "identified": 64,
+        "exact": 0,
+        "miss": 0,
+        "wrong": 0,
+        "held": 64,
+        "falseAmount": 0
+      },
+      "lowNeighbor": {
+        "pages": 64,
+        "identified": 64,
+        "exact": 0,
+        "miss": 0,
+        "wrong": 0,
+        "held": 64,
+        "falseAmount": 0
+      }
+    },
+    "byForm": {
+      "rent_paid": {
+        "pages": 64,
+        "identified": 64,
+        "exact": 47,
+        "miss": 1,
+        "wrong": 0,
+        "held": 16,
+        "falseAmount": 0
+      },
+      "lease_loan": {
+        "pages": 64,
+        "identified": 64,
+        "exact": 48,
+        "miss": 0,
+        "wrong": 0,
+        "held": 16,
+        "falseAmount": 0
+      },
+      "retire": {
+        "pages": 64,
+        "identified": 64,
+        "exact": 45,
+        "miss": 3,
+        "wrong": 0,
+        "held": 16,
+        "falseAmount": 0
+      },
+      "card": {
+        "pages": 64,
+        "identified": 64,
+        "exact": 47,
+        "miss": 1,
+        "wrong": 0,
+        "held": 16,
+        "falseAmount": 0
+      },
+      "insurance": {
+        "pages": 64,
+        "identified": 64,
+        "exact": 47,
+        "miss": 1,
+        "wrong": 0,
+        "held": 16,
+        "falseAmount": 0
+      },
+      "savings": {
+        "pages": 64,
+        "identified": 64,
+        "exact": 48,
+        "miss": 0,
+        "wrong": 0,
+        "held": 16,
+        "falseAmount": 0
+      },
+      "smallbiz": {
+        "pages": 64,
+        "identified": 64,
+        "exact": 48,
+        "miss": 0,
+        "wrong": 0,
+        "held": 16,
+        "falseAmount": 0
+      },
+      "mortgage": {
+        "pages": 64,
+        "identified": 64,
+        "exact": 48,
+        "miss": 0,
+        "wrong": 0,
+        "held": 16,
+        "falseAmount": 0
+      }
+    },
+    "neural": {
+      "pages": 1,
+      "identified": 1,
+      "exact": 1,
+      "miss": 0,
+      "wrong": 0,
+      "held": 0,
+      "falseAmount": 0
+    },
+    "context": {
+      "pages": 0,
+      "identified": 0,
+      "exact": 0,
+      "miss": 0,
+      "wrong": 0,
+      "held": 0,
+      "falseAmount": 0
+    }
+  },
+  "second-stress": {
+    "byCondition": {
+      "low460": {
+        "pages": 64,
+        "identified": 64,
+        "exact": 62,
+        "miss": 2,
+        "wrong": 0,
+        "held": 0,
+        "falseAmount": 0
+      },
+      "low540": {
+        "pages": 64,
+        "identified": 64,
+        "exact": 61,
+        "miss": 3,
+        "wrong": 0,
+        "held": 0,
+        "falseAmount": 0
+      },
+      "low720": {
+        "pages": 64,
+        "identified": 64,
+        "exact": 63,
+        "miss": 1,
+        "wrong": 0,
+        "held": 0,
+        "falseAmount": 0
+      },
+      "fold": {
+        "pages": 64,
+        "identified": 64,
+        "exact": 64,
+        "miss": 0,
+        "wrong": 0,
+        "held": 0,
+        "falseAmount": 0
+      },
+      "foldTilt": {
+        "pages": 64,
+        "identified": 64,
+        "exact": 62,
+        "miss": 2,
+        "wrong": 0,
+        "held": 0,
+        "falseAmount": 0
+      },
+      "foldLow": {
+        "pages": 64,
+        "identified": 64,
+        "exact": 64,
+        "miss": 0,
+        "wrong": 0,
+        "held": 0,
+        "falseAmount": 0
+      },
+      "foldBlank": {
+        "pages": 64,
+        "identified": 64,
+        "exact": 0,
+        "miss": 0,
+        "wrong": 0,
+        "held": 64,
+        "falseAmount": 0
+      },
+      "lowNeighbor": {
+        "pages": 64,
+        "identified": 64,
+        "exact": 0,
+        "miss": 0,
+        "wrong": 0,
+        "held": 64,
+        "falseAmount": 0
+      }
+    },
+    "byForm": {
+      "rent_paid": {
+        "pages": 64,
+        "identified": 64,
+        "exact": 47,
+        "miss": 1,
+        "wrong": 0,
+        "held": 16,
+        "falseAmount": 0
+      },
+      "lease_loan": {
+        "pages": 64,
+        "identified": 64,
+        "exact": 48,
+        "miss": 0,
+        "wrong": 0,
+        "held": 16,
+        "falseAmount": 0
+      },
+      "retire": {
+        "pages": 64,
+        "identified": 64,
+        "exact": 46,
+        "miss": 2,
+        "wrong": 0,
+        "held": 16,
+        "falseAmount": 0
+      },
+      "card": {
+        "pages": 64,
+        "identified": 64,
+        "exact": 45,
+        "miss": 3,
+        "wrong": 0,
+        "held": 16,
+        "falseAmount": 0
+      },
+      "insurance": {
+        "pages": 64,
+        "identified": 64,
+        "exact": 48,
+        "miss": 0,
+        "wrong": 0,
+        "held": 16,
+        "falseAmount": 0
+      },
+      "savings": {
+        "pages": 64,
+        "identified": 64,
+        "exact": 48,
+        "miss": 0,
+        "wrong": 0,
+        "held": 16,
+        "falseAmount": 0
+      },
+      "smallbiz": {
+        "pages": 64,
+        "identified": 64,
+        "exact": 48,
+        "miss": 0,
+        "wrong": 0,
+        "held": 16,
+        "falseAmount": 0
+      },
+      "mortgage": {
+        "pages": 64,
+        "identified": 64,
+        "exact": 46,
+        "miss": 2,
+        "wrong": 0,
+        "held": 16,
+        "falseAmount": 0
+      }
+    },
+    "neural": {
+      "pages": 2,
+      "identified": 2,
+      "exact": 2,
+      "miss": 0,
+      "wrong": 0,
+      "held": 0,
+      "falseAmount": 0
+    },
+    "context": {
+      "pages": 0,
+      "identified": 0,
+      "exact": 0,
+      "miss": 0,
+      "wrong": 0,
+      "held": 0,
+      "falseAmount": 0
+    }
+  }
+}

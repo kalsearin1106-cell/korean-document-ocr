@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- Copyright 2026 kalsearin1106-cell
+     SPDX-License-Identifier: Apache-2.0 -->
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:,">
+  <title>서류 금액 읽기 · 한국어 서류 OCR</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap mast">
+      <strong>한국어 서류 OCR</strong>
+      <span>기기 내 판독</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>서류 금액 읽기</h1>
+    <p class="privacy">이 브라우저에서 서류를 읽습니다. <strong>선택한 파일을 외부로 전송하거나 모델 학습에 사용하지 않습니다.</strong></p>
+    <div class="tools">
+      <button type="button" id="sample">예시 금액 읽기</button>
+      <label class="picker">PDF·사진 선택
+        <input id="file" type="file" multiple accept="image/png,image/jpeg,application/pdf" aria-describedby="limits">
+      </label>
+      <button type="button" id="clear">화면 비우기</button>
+    </div>
+    <p class="note" id="limits">가상 서류만 사용하세요. PDF는 24MB까지, JPG와 PNG는 12MB까지 선택할 수 있습니다.</p>
+    <div class="workspace">
+      <section aria-labelledby="original">
+        <h2 id="original">원본 미리보기</h2>
+        <div class="paper">
+          <canvas width="780" height="180" role="img" aria-label="가상 납부액 예시"></canvas>
+          <span id="empty" hidden>선택한 서류가 없습니다.</span>
+        </div>
+        <p class="note" id="caption">예시는 금액 위치가 정해진 가상 표입니다.</p>
+      </section>
+      <section aria-labelledby="result">
+        <h2 id="result">판독 결과</h2>
+        <output aria-live="polite" aria-atomic="true">예시를 실행하거나 가상 서류를 선택하세요.</output>
+        <div id="audit" role="status"></div>
+        <div id="details"></div>
+        <p class="note">여러 파일을 선택하면 함께 대조합니다. 판독한 금액은 원본과 확인하세요.</p>
+      </section>
+    </div>
+    <details class="support">
+      <summary>지원 서식과 판독 범위</summary>
+      <p>간소화 PDF와 증빙 서류 사진을 판독합니다. 서식 구조 34종에는 첨부 명세서와 이전 판본이 포함됩니다. 인식한 서식에 따라 읽을 수 있는 항목이 다릅니다.</p>
+      <h3>사진 금액 판독 13종</h3>
+      <p>원천징수영수증, 공제신고서, 진료비계산서, 교육비납입증명서, 기부금영수증, 보험료납입증명서, 주택마련저축납입증명서, 공제부금납입증명서, 장기주택저당차입금 이자상환증명서, 월차임 납부 확인서, 주택자금상환등증명서, 연금계좌 납입확인서, 신용카드등사용금액확인서</p>
+      <h3>인식 가능한 서식 구조</h3>
+      <p id="catalog"></p>
+    </details>
+  </main>
+  <script type="module" src="/demo.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+{
+  "roster": {
+    "seq": 149281941,
+    "page": 1,
+    "title": "근로자명부",
+    "digest": "a34e38f9ea91d6b29397d661d8b5b9610f20b6d51fe02aeef7e0e26c608be707"
+  },
+  "consent": {
+    "seq": 169584861,
+    "page": 23,
+    "title": "일괄제공 신청서",
+    "digest": "e891634e5a60989a98c9e429d207818578d84ef3ac392cb7bb77e41d81af4dc7"
+  },
+  "employment": {
+    "seq": 111425269,
+    "page": 1,
+    "title": "재직증명서",
+    "digest": "8c59ea5c49a131076928dfa36a81ff13de8c6ee831b4af38d7a563de2af8a333"
+  },
+  "payroll": {
+    "seq": 164462763,
+    "page": 1,
+    "title": "근로소득 원천징수부",
+    "digest": "aea973cc15fee8ea79bfe16e40a6f9a241d6fee3512eecb3031f034a8f694483"
+  },
+  "prior": {
+    "seq": 164462657,
+    "page": 1,
+    "title": "근로소득 원천징수영수증",
+    "digest": "9f83308bab008ab54b76dee191ecaaf7819d12919131513803244f8a4da1b746"
+  },
+  "declaration": {
+    "seq": 164463127,
+    "page": 2,
+    "title": "소득·세액공제신고서",
+    "digest": "51a626af3dbe6af3d77846755af0ee963b15a9f55fef8d1d01ee945f7a5418d1"
+  },
+  "resident": {
+    "seq": 167818361,
+    "page": 1,
+    "title": "주민등록표 등본",
+    "digest": "5103359d5e52fc10b7005abc7a1046957b3481deb2b2aabe32035823b7c783fa"
+  },
+  "dependent": {
+    "seq": 155626745,
+    "page": 1,
+    "title": "소득금액증명",
+    "digest": "502cd347a415842166528375c55c0f901e9c9163272836cce314ecfcedb87c54"
+  },
+  "disability": {
+    "seq": 164463185,
+    "page": 1,
+    "title": "장애인증명서",
+    "digest": "b74e1d135dce1e9faab70ee34f4371f80bcb4f4879ff3d023ebab8bb04afc719"
+  },
+  "birth": {
+    "seq": 162079341,
+    "page": 1,
+    "title": "출생증명서",
+    "digest": "3ae275079afe7db6ec4fbc1638e1d4aed0aef92606eb06e40b7774a9939caa1b"
+  },
+  "insurance": {
+    "seq": 164463411,
+    "page": 1,
+    "title": "보험료납입증명서",
+    "digest": "556d579436b03919a40eddf3b9a3fca98d41a5872b675fe051ae2f642b2c0e64"
+  },
+  "medical": {
+    "seq": 171466913,
+    "page": 1,
+    "title": "진료비 계산서·영수증",
+    "digest": "bbabea8f90ded27882c893455a1c4cde114cbe41626d772947e754a70a154413"
+  },
+  "reimburse": {
+    "seq": 164464151,
+    "page": 1,
+    "title": "실손의료보험금 지급 결과 통보서",
+    "digest": "338a8e4445f30d52409a0be5b90631f7ac502adefdefcb6a9c80f8e9c27b0bbb"
+  },
+  "education": {
+    "seq": 164463431,
+    "page": 1,
+    "title": "교육비납입증명서",
+    "digest": "89b48e0d99474cfc7c0308556095d7127ee2622d55b25794fad3c6d3d7b8a814"
+  },
+  "donation": {
+    "seq": 164463465,
+    "page": 1,
+    "title": "기부금영수증",
+    "digest": "b6fd3f7c4f41f2db3a6eef69966ac51eb9caeaf88214fb3308afaa2f8b6ec677"
+  },
+  "card": {
+    "seq": 168817823,
+    "page": 1,
+    "title": "신용카드등사용금액확인서",
+    "digest": "1a57b12d58fa266cdf63af6459c59405ca91c638a07d142a7219e765f4373ac2"
+  },
+  "savings": {
+    "seq": 168816623,
+    "page": 1,
+    "title": "주택마련저축납입증명서",
+    "digest": "afdb8b12df700debdaf673901826bb32e83e734fe0ce66dbefefb9409efc3a69"
+  },
+  "rent_contract": {
+    "seq": 159325999,
+    "page": 2,
+    "title": "표준임대차계약서",
+    "digest": "b8dfdb7955a233e11ac85b0402000bc001307e99b69bc3be7e4f36b9b22532f4"
+  },
+  "rent_paid": {
+    "seq": 167495805,
+    "page": 1,
+    "title": "월차임 납부 확인서",
+    "digest": "8db62da635623b9036641a773b03e9c01ccddd7c8688df7b599f24a2556909d7"
+  },
+  "lease_loan": {
+    "seq": 164463445,
+    "page": 1,
+    "title": "주택자금상환등증명서",
+    "digest": "d912c65e71945ac62cc8ddef323280e6dcea32bbd6a45cf8b239d2d195238719"
+  },
+  "mortgage": {
+    "seq": 164463451,
+    "page": 1,
+    "title": "장기주택저당차입금 이자상환증명서",
+    "digest": "b538df93a009ddc2a928fb53c3727aab7376abc584087fb623fa468829d22891"
+  },
+  "title": {
+    "seq": 98914287,
+    "page": 1,
+    "title": "공동주택가격 확인서 구서식",
+    "digest": "e82d3e3b658c4fc01fcad124bbf3c1249c72b10e3c67e6b4b9823e4cad9d7a0d"
+  },
+  "retire": {
+    "seq": 164463191,
+    "page": 1,
+    "title": "연금계좌 납입확인서",
+    "digest": "ada0942e395313f51ac3023c8e6e72fb1560490059422f01091efebe18d908ff"
+  },
+  "smallbiz": {
+    "seq": 168823947,
+    "page": 1,
+    "title": "공제부금납입증명서",
+    "digest": "5cfe8167adfc53dffa3be2d54de1ab87db484560d8a77dfa2eb09f0aa1ecc6c6"
+  },
+  "invest": {
+    "seq": 168815531,
+    "page": 2,
+    "title": "출자 또는 투자 확인서",
+    "digest": "cd69a0d695ceb95d2d455d22c95e834d8da0cf6c1f2d98963d70bae76527751a"
+  },
+  "relief": {
+    "seq": 168823235,
+    "page": 1,
+    "title": "중소기업 취업자 소득세 감면신청서",
+    "digest": "02d5740a1d4e0de3b8097cf45f9a52b0d5cbb55683e0e033f0c10003df5e488b"
+  },
+  "foreign": {
+    "seq": 164462243,
+    "page": 1,
+    "title": "외국납부세액공제신청서",
+    "digest": "f470a8e5b3e9ca27e4cce4182bf8310188eb410c51565cd42e2fc8ad95d8e501"
+  },
+  "withholding": {
+    "seq": 164462493,
+    "page": 1,
+    "title": "원천징수이행상황신고서",
+    "digest": "b3dc635079b8e1932ca84f3caafe046edff3335a3879d84da54278a0aef62efb"
+  },
+  "medical_list": {
+    "seq": 151084189,
+    "page": 1,
+    "title": "의료비지급명세서",
+    "digest": "d594af15360a3078674efb9a314bfae2d9631ced4eb6ae19d785deeaf005f4e5"
+  },
+  "gift_list": {
+    "seq": 164444629,
+    "page": 1,
+    "title": "기부금명세서",
+    "digest": "3845188e13d9104b487e68b349854224edaf8b3e004ada4ef5447f17f7d2ea3e"
+  },
+  "card_claim": {
+    "seq": 168825161,
+    "page": 1,
+    "title": "신용카드 등 소득공제 신청서",
+    "digest": "2fb8c0e2992827c65f97f1a6678967806c00bccf6a520b10424ec6ae475b923c"
+  },
+  "retirement_detail": {
+    "seq": 164463127,
+    "page": 8,
+    "title": "연금·저축 등 소득·세액 공제명세서",
+    "digest": "51a626af3dbe6af3d77846755af0ee963b15a9f55fef8d1d01ee945f7a5418d1",
+    "source": "declaration"
+  },
+  "rent_detail": {
+    "seq": 164463127,
+    "page": 9,
+    "title": "월세액·주택임차차입금 소득·세액공제 명세서",
+    "digest": "51a626af3dbe6af3d77846755af0ee963b15a9f55fef8d1d01ee945f7a5418d1",
+    "source": "declaration"
+  },
+  "birth_support": {
+    "seq": 164463127,
+    "page": 10,
+    "title": "출산지원금 비과세 적용 명세서",
+    "digest": "51a626af3dbe6af3d77846755af0ee963b15a9f55fef8d1d01ee945f7a5418d1",
+    "source": "declaration"
+  }
+}

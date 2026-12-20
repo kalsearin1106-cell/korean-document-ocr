@@ -1,0 +1,108 @@
+{
+  "scope": "Repeated synthetic stress sets only. These cases informed the change.",
+  "change": "Disable CNN and bidirectional line recovery when the full page is narrower than 550 px. The size threshold follows the raw-alignment branch.",
+  "firstObservation": {
+    "dataset": "second-stress",
+    "case_id": "rent_paid-56",
+    "widthPx": 460,
+    "expectedKRW": 218429,
+    "earlierValueKRW": 213429,
+    "earlierMethod": "cnn-ctc",
+    "agreeingViews": 6,
+    "final": "miss"
+  },
+  "pairs": {
+    "second-stress": {
+      "before": {
+        "pages": 512,
+        "identified": 512,
+        "exact": 378,
+        "miss": 5,
+        "wrong": 1,
+        "held": 128,
+        "falseAmount": 0
+      },
+      "after": {
+        "pages": 512,
+        "identified": 512,
+        "exact": 376,
+        "miss": 8,
+        "wrong": 0,
+        "held": 128,
+        "falseAmount": 0
+      }
+    },
+    "recovery-test": {
+      "before": {
+        "pages": 512,
+        "identified": 512,
+        "exact": 382,
+        "miss": 2,
+        "wrong": 0,
+        "held": 128,
+        "falseAmount": 0
+      },
+      "after": {
+        "pages": 512,
+        "identified": 512,
+        "exact": 378,
+        "miss": 6,
+        "wrong": 0,
+        "held": 128,
+        "falseAmount": 0
+      }
+    }
+  },
+  "changes": [
+    {
+      "dataset": "second-stress",
+      "case_id": "rent_paid-56",
+      "condition": "low460",
+      "previous": "wrong",
+      "final": "miss"
+    },
+    {
+      "dataset": "second-stress",
+      "case_id": "retire-25",
+      "condition": "low540",
+      "previous": "exact",
+      "final": "miss"
+    },
+    {
+      "dataset": "second-stress",
+      "case_id": "retire-41",
+      "condition": "low540",
+      "previous": "exact",
+      "final": "miss"
+    },
+    {
+      "dataset": "recovery-test",
+      "case_id": "insurance-40",
+      "condition": "low460",
+      "previous": "exact",
+      "final": "miss"
+    },
+    {
+      "dataset": "recovery-test",
+      "case_id": "retire-41",
+      "condition": "low540",
+      "previous": "exact",
+      "final": "miss"
+    },
+    {
+      "dataset": "recovery-test",
+      "case_id": "retire-57",
+      "condition": "low540",
+      "previous": "exact",
+      "final": "miss"
+    },
+    {
+      "dataset": "recovery-test",
+      "case_id": "retire-9",
+      "condition": "low540",
+      "previous": "exact",
+      "final": "miss"
+    }
+  ],
+  "previouslyCorrectHeld": 6
+}

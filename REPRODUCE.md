@@ -1,0 +1,61 @@
+# 설치와 재현 절차
+
+## 이미 배포된 결과 확인
+
+브라우저를 실행하지 않고 Python 표준 라이브러리로 확인할 수 있습니다. 프로젝트 최상위 폴더에서 실행합니다.
+
+```sh
+python -B tools/verify.py
+python -B tools/benchmark_rows.py
+```
+
+첫 명령은 기록된 파일과 비교해 내용이 달라진 파일을 찾습니다. 파일 지문 목록은 서명이나 배포자 인증을 대신하지 않습니다. 두 번째 명령은 중복 시험 번호, 정답·보류·공란 집계와 촬영 모사 조건별 결과를 확인합니다.
+
+## 로컬 판독과 기능 검사
+
+Node.js 24와 데스크톱 Chrome을 사용합니다. Windows에서 PowerShell의 실행 정책이 npm 실행을 제한하면 `npm.cmd`를 사용하세요. 최초 설치 후에는 브라우저에서 외부 AI 서비스 없이 판독할 수 있습니다.
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+npm test
+npm run test:browser
+npm run test:privacy
+npm start
+```
+
+브라우저에서 [로컬 화면](http://127.0.0.1:4173)을 엽니다. 서버 종료는 Ctrl+C입니다. 권한이 없는 실물 문서나 개인정보를 사용하지 마세요.
+
+## 합성 시험 다시 실행
+
+기본 판독에는 Python이 필요하지 않습니다. 아래 작업은 개발용이며 원본 가중치와 분리된 새 폴더에서 실행됩니다. 재현 환경은 Windows, Python 3.14, Node.js 24, Chrome입니다. [개발 의존성](requirements-dev.txt)은 버전을 고정했습니다. CPU용 PyTorch와 글꼴 렌더러 차이로 숫자가 달라질 수 있습니다.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -B tools/pipeline.py v1.0.0-eval
+.\.venv\Scripts\python.exe -B tools/verify.py scratch/models/v1.0.0-eval
+```
+
+[실행 도구](tools/pipeline.py)는 지정한 폴더가 이미 존재하면 멈춥니다. 다시 실행할 때는 다른 이름을 지정하세요. npm 패키지, 공식 PDF, 글꼴을 내려받을 수 있어야 합니다. 공식 빈 서식과 개발용 글꼴은 각각 [서식 목록](tools/catalog.json)과 [글꼴 목록](tools/open_fonts.py)의 SHA-256 지문을 확인합니다. 원본이 변경되면 해당 판본을 확인한 후 새 평가로 구분하세요.
+
+1. 빈 PDF 31개에서 34개 서식의 기준점을 구성하고 OFL 글꼴로 숫자 특징을 생성합니다.
+2. 숫자와 서식 분류를 검사하고 인쇄 글자 대조군을 확인합니다.
+3. 공식 빈 서식 8종에 가상 금액을 넣어 조건별 7개 세트를 생성합니다. 파일을 입력할 때 정답은 판독기에 전달하지 않습니다.
+4. 세 세트는 `--no-context`를 적용한 경우와 기본 설정을 같은 이미지에 실행합니다. 이 비교에서는 기본 CNN 판독기를 양쪽에 유지합니다.
+5. 첨부 명세서, 단위 테스트, 화면 동작 및 로컬 통신 검사를 실행합니다. 시험 결과와 모델 지문은 새 폴더 아래의 `scratch/`와 `manifest.json`에 기록합니다. 실패한 검사는 성공으로 처리하지 않습니다.
+
+## 선택적 재학습
+
+```powershell
+.\.venv\Scripts\python.exe -B tools/pipeline.py v1.0.0-retrain --train
+```
+
+재학습은 명시적으로 위 명령을 실행할 때만 시작합니다. 웹 화면에서 선택한 문서를 가져오는 기능은 없습니다. 설치와 모델 학습에는 추가 디스크 공간, 메모리와 시간이 필요합니다.
+
+- `tests/train_digits.py`, `tests/train_recovery.py`에서 가상 숫자 보조 모델을 만듭니다.
+- `tools/train_line.py`가 숫자열 CNN을 초기화하고 학습합니다.
+- `tools/train_context.py`가 CNN 특징으로 양방향 LSTM을 학습합니다.
+- `tools/train_optical.py`는 이 두 모델의 복사본에 축소, 회전, 노이즈와 JPEG 압축을 적용한 가상 문자열을 추가로 학습시킵니다.
+- 각 단계에서 PyTorch와 자바스크립트가 같은 문자열을 출력하는지 확인합니다. 학습에 사용한 체크포인트와 이미지 파일은 배포하지 않습니다.
+
+공개판에 수록한 수치는 [모델 학습 기록](benchmarks/training.json)과 [검증 결과](benchmarks/README.md)에서 확인할 수 있습니다. 공개판에 반영한 가중치를 교체하려면 별도 버전으로 전체 평가를 다시 수행하세요.
