@@ -9,37 +9,98 @@ const clear=document.querySelector('#clear'),caption=document.querySelector('#ca
 const empty=document.querySelector('#empty');
 let reader;
 function clearPreview(){
-  preview.width=0;preview.height=0;
+  $('evidence').hidden=true;crop.width=0;zoom.hidden=true;preview.width=0;preview.height=0;
   preview.hidden=true;empty.hidden=false;caption.textContent='';
 }
 function showPreview(text){
-  preview.hidden=false;empty.hidden=true;
+  zoom.hidden=false;preview.hidden=false;empty.hidden=true;
   preview.setAttribute('aria-label',text);
   caption.textContent=text;
 }
-async function example(){
-  await document.fonts.load('500 36px Pretendard');
-  const page=document.createElement('canvas');
-  page.width=2499;page.height=3531;
-  const ctx=page.getContext('2d');
-  ctx.fillStyle='#fff';ctx.fillRect(0,0,page.width,page.height);
-  ctx.scale(3,3);ctx.strokeStyle='#555';ctx.lineWidth=.6;
-  ctx.strokeRect(546,384,221,18);ctx.strokeRect(665,384,102,18);
-  ctx.font='500 12px Pretendard';ctx.fillStyle='#161616';
-  ctx.fillText('가상 납부액',558,397);ctx.fillText('123,456',690,397);
-  preview.width=780;preview.height=180;
-  preview.getContext('2d').drawImage(page,528*3,363*3,780,180,0,0,780,180);
-  showPreview('예시는 금액 위치가 정해진 가상 표입니다.');
-  return page;
+const $=id=>document.getElementById(id), tabs=[...document.querySelectorAll('[data-mode]')];
+let mode=0, cached;
+function state(label,info,match='판독 전'){
+  $('status').textContent=label;output.textContent=info;output.classList.toggle('amount',mode>=0&&match.includes('일치'));$('match').textContent=match;
+  $('summary').hidden=mode===-1;
+  $('condition').textContent=tabs[mode]?.textContent||'';
+  for(const t of tabs)t.setAttribute('aria-pressed',Number(t.dataset.mode)===mode);
 }
+function lock(on){
+  for(const control of [...tabs,file,clear,sample,zoom])control.disabled=on;
+  document.querySelector('.workspace').setAttribute('aria-busy',on);
+}
+const form=new Image();
+form.src='./assets/insurance.png';
+const crop=$('crop'),zoom=$('zoom'),viewer=$('viewer');
+function example(){
+  const page=document.createElement('canvas');
+  page.width=form.width;page.height=form.height;
+  const ctx=page.getContext('2d');
+  ctx.drawImage(form,0,0);
+  ctx.scale(page.width/820,page.height/1159);
+  function put(text,x,y,size=12){
+    ctx.font='500 '+size+'px Pretendard';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillStyle='#202020';ctx.fillText(text,x,y);
+  }
+  put('가상 자료   /   제출용 아님',675,89,14);
+  put('김가상',305,204);put('가상시 예시로 42',383,243);
+  put('김가상',305,284);put('본인',700,284);put('김가상',305,319);
+  put('보장성보험',165,422);put('DEMO-2025',391,422);
+  put('2025',566,415,10);put('01',622,415,10);put('01',676,415,10);
+  put('2025',566,431,10);put('12',622,431,10);put('31',676,431,10);
+  put('2025',322,457);
+  for(let m=1;m<=12;m++){
+    const y=510+((m-1)%6)*22.85;
+    put(String(m).padStart(2,'0')+'.15',m<=6?152:494,y,11);
+    put('10,288',m<=6?246:595,y);
+  }
+  put('123,456',246,649,13);
+  put('가상 자료 · 발급 효력 없음',615,906,15);
+  if(mode===2){
+    ctx.save();ctx.translate(212,645);ctx.rotate(-.15);
+    for(let i=-30;i<30;i++){
+      ctx.fillStyle='rgba(0,0,0,'+((i<0?.24:.12)*(1-Math.abs(i)/31))+')';
+      ctx.fillRect(i,-820,1,1560);
+    }
+    ctx.restore();
+  }
+  const input=document.createElement('canvas');
+  input.width=mode===1?960:page.width;
+  input.height=Math.round(input.width*page.height/page.width);
+  input.getContext('2d').drawImage(page,0,0,input.width,input.height);
+  preview.width=506;preview.height=715;
+  const thumb=preview.getContext('2d');
+  thumb.imageSmoothingQuality='high';
+  thumb.drawImage(input,0,0,506,715);
+  thumb.lineWidth=4;thumb.strokeStyle='#151515';
+  thumb.strokeRect(34,389,154,22);
+  const k=input.width/820;
+  crop.width=680;crop.height=92;
+  crop.getContext('2d').drawImage(input,50*k,633*k,262*k,35*k,0,0,680,92);
+  $('evidence').hidden=false;
+  showPreview('보험료납입증명서 · 가상 자료 · '+input.width+'px');
+  state('실행 대기','예시 금액 읽기를 눌러 주세요.');
+  details.replaceChildren();audit.textContent='';
+  cached=input;
+}
+zoom.onclick=()=>{
+  const full=$('full');
+  const source=cached??preview;
+  full.width=source.width;full.height=source.height;
+  full.getContext('2d').drawImage(source,0,0);
+  viewer.showModal();viewer.scrollTop=viewer.scrollLeft=0;
+};
+$('close').onclick=()=>viewer.close();
+viewer.onclose=()=>{$('full').width=0};
+
 const audit=document.querySelector('#audit'),details=document.querySelector('#details');
 document.querySelector('#catalog').textContent=Object.values(catalog).join(' · ');
 const getReader=async()=>reader??=await createReader();
 async function scan(image){
   if(!image){
-    const canvas=await example();
-    const result=await (await getReader()).read(canvas,{alignedKind:'medical'});
-    return [{title:'가상 금액표 · 고정 위치',values:result?.values??[null]}];
+    const canvas=cached;
+    const result=await inspectDocument(canvas,{getReader});
+    return [result?.kind==='insurance'?result:{reason:'서식 확인 필요'}];
   }
   clearPreview();
   const pdf=image.type==='application/pdf';
@@ -86,7 +147,10 @@ function show(row,multi){
   return [id,row.year?row.year+'년':'',label,amounts,row.reason||(row.status==='review'?'원본 확인':'')].filter(Boolean).join(' · ');
 }
 async function run(files){
-  sample.disabled=file.disabled=clear.disabled=true;
+  lock(true);
+  if(files[0]){mode=-1;cached=null}
+  else if(!cached){mode=0;example()}
+  state('판독 중','모델을 준비하고 있습니다.');
   details.replaceChildren();audit.textContent='';
   const rows=[];
   try{
@@ -95,16 +159,27 @@ async function run(files){
       try{for(const r of await scan(file))rows.push({...r,file:i+1})}
       catch(e){rows.push({file:i+1,reason:'판독 실패 · '+e.message})}
     }
-    output.textContent=rows.map(r=>show(r,files.length>1)).join('\n');
+    const message=mode>=0?'':rows.map(r=>show(r,files.length>1)).join('\n');
+    if(mode>=0){
+      const value=rows[0]?.values?.[0];
+      state(value==null?'확인 필요':'판독 완료',value==null?(rows[0].reason||'판독 보류'):value.toLocaleString('ko-KR')+'원',
+        value==null?'확인 필요':value===123456?'123,456원과 일치':'불일치 · 원본 확인');
+    }else state(rows.some(r=>r.reason||r.status==='review')?'확인 필요':'판독 완료',message);
     const flags=auditDocuments(rows).filter(x=>/동일 파일|중복 가능성|금액 차이|서류 간/.test(x));
     if(flags.length)audit.textContent=flags.join('\n');
-  }finally{sample.disabled=file.disabled=clear.disabled=false;file.value=''}
+  }finally{lock(false);file.value=''}
 }
 clear.onclick=()=>{
   clearPreview();
   audit.textContent='';details.replaceChildren();file.value='';
-  output.textContent='예시를 실행하거나 가상 서류를 선택하세요.';
+  cached=null;mode=-1;state('실행 대기','예시를 실행하거나 가상 서류를 선택하세요.');
 };
 sample.onclick=()=>run([null]);
 file.onchange=()=>{if(file.files.length)run([...file.files])};
-await example();
+for(const tab of tabs)tab.onclick=()=>{mode=Number(tab.dataset.mode);example()};
+lock(true);
+try{
+  await form.decode();
+  await Promise.all([500,700].map(weight=>document.fonts.load(weight+' 36px Pretendard')));
+  example();
+}finally{lock(false)}

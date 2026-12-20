@@ -2,7 +2,7 @@
 
 [Apache License 2.0](LICENSE) covers original project contributions, including the application code, training scripts, original model parameters, documentation and synthetic benchmark compilation. The glyph reference data described below is distributed under the SIL Open Font License 1.1. Third-party software, language data, font software and source documents retain their own terms. See [NOTICE](NOTICE) and the [npm dependency inventory](#npm-package-inventory).
 
-This source distribution includes case-level synthetic test results. It excludes user documents, original PDF forms, training images, font files, installed dependencies and Tesseract language models. Installing dependencies and running optional data preparation commands can require downloads. The browser reader runs inference separately from these commands.
+This source distribution includes case-level synthetic test results. It includes a rendered blank statutory form in demo/insurance.png and an animated capture of the synthetic example. It excludes user documents, original PDF forms, training images, font files, installed dependencies and Tesseract language models. Installing dependencies and running optional data preparation commands can require downloads. The browser reader runs inference separately from these commands.
 
 ## Design references for the amount reader
 
@@ -131,7 +131,7 @@ The 34 layout signatures in src/layouts.mjs use sparse contrast points from blan
 
 ## Demo design reference
 
-The [Microsoft Document Intelligence Studio guide](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/studio-overview) informed the workflow of choosing an example or a file and comparing the extracted fields with a source preview. This project implements its own interface and runs the demo locally.
+The [Microsoft Document Intelligence Studio guide](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/studio-overview) informed the workflow of choosing an example or a file and comparing the extracted fields with a source preview. The independently implemented viewer pairs a source preview with extracted fields, following the [Microsoft sample analysis workflow](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/quickstarts/try-sample-label-tool?view=doc-intel-4.0.0). The same interface runs locally and on GitHub Pages. The Pages build contains installed browser dependencies, font files and language data served from the same origin. See the [deployed notices](https://kalsearin1106-cell.github.io/korean-document-ocr/licenses.html).
 
 ## npm package inventory
 
@@ -398,3 +398,8 @@ THE SOFTWARE.
 
 /** @license zlib.js 2012 - imaya [ https://github.com/imaya/zlib.js ] The MIT License */
 ~~~~
+
+
+## Demo form
+
+The demo includes a grayscale rendering of page 1 of the [insurance premium certificate, Income Tax Act Enforcement Rule, Form 42(1)](https://www.law.go.kr/LSW/flDownload.do?flSeq=164463411), via the Korean National Law Information Center. The reference PDF digest is pinned under insurance in tools/catalog.json. The preview is rendered at scale 3 with PDFium. Only fictional entries and optical variations are drawn in the browser. This sample is not an issued certificate. No seal or signature is supplied.

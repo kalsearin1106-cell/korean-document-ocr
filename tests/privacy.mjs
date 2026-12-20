@@ -11,7 +11,7 @@ import assert from 'node:assert/strict';
 import {serve} from '../server.mjs';
 
 const full=process.argv.includes('--full');
-const allowed=new Set(['/', '/demo.mjs', '/style.css',
+const allowed=new Set(['/assets/insurance.png','/', '/demo.mjs', '/style.css',
   ...['medium.woff2','bold.woff2','tesseract-core-lstm.wasm.js','pdf.min.mjs',
       'pdf.worker.min.mjs','eng.traineddata.gz','kor.traineddata.gz',
       'worker.min.js','tesseract.esm.min.js'].map(f=>'/assets/'+f),
@@ -102,7 +102,7 @@ async function check(browser,origin,{kind,path,expected,model}){
       requests.has('/src/optical-weights.mjs'));
     if(kind.endsWith('-pdf'))assert.ok(requests.has('/assets/pdf.min.mjs'));
     await page.click('#clear');
-    assert.ok(await page.locator('canvas').isHidden());
+    assert.ok(await page.locator('.paper canvas').isHidden());
     assert.equal(await page.locator('#details').textContent(),'');
     assert.equal(await page.locator('#audit').textContent(),'');
     assert.ok(!(await page.locator('output').textContent()).includes('원'));

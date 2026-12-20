@@ -17,6 +17,7 @@
 !/src/*.mjs
 !/demo/
 !/demo/index.html
+!/demo/insurance.png
 !/demo/demo.mjs
 !/demo/style.css
 !/tests/
@@ -41,3 +42,9 @@
 instance/
 node_modules/
 scratch/
+
+!/docs/
+!/docs/*.md
+!/docs/*.gif
+
+!/tools/pages.mjs

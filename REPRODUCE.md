@@ -59,3 +59,15 @@ python -m venv .venv
 - 각 단계에서 PyTorch와 자바스크립트가 같은 문자열을 출력하는지 확인합니다. 학습에 사용한 체크포인트와 이미지 파일은 배포하지 않습니다.
 
 공개판에 수록한 수치는 [모델 학습 기록](benchmarks/training.json)과 [검증 결과](benchmarks/README.md)에서 확인할 수 있습니다. 공개판에 반영한 가중치를 교체하려면 별도 버전으로 전체 평가를 다시 수행하세요.
+
+## 공개 데모 확인
+
+Node.js 24와 Chrome에서 의존성을 설치한 뒤 다음 명령을 실행합니다.
+
+```sh
+node tests/demo.mjs
+node tools/pages.mjs
+node tests/demo.mjs https://kalsearin1106-cell.github.io/korean-document-ocr/
+```
+
+첫 번째와 세 번째 명령은 세 가지 가상 예시에서 금액과 대조 문구를 확인하고 화면 폭 320, 390, 768, 960, 1280px에서 가로 넘침을 점검합니다. 마지막 명령은 공개 사이트에 접속합니다. 두 번째 명령은 로컬 서버가 제공하는 파일과 라이선스만 scratch/site에 생성합니다. 배포는 빈 출력 폴더에서 빌드한 뒤 공개 저장소 gh-pages 브랜치의 루트를 사용합니다. 경로 변경은 정적 배포본에만 적용됩니다.
