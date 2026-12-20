@@ -131,7 +131,7 @@ The 34 layout signatures in src/layouts.mjs use sparse contrast points from blan
 
 ## Demo design reference
 
-The [Microsoft Document Intelligence Studio guide](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/studio-overview) informed the workflow of choosing an example or a file and comparing the extracted fields with a source preview. This project implements its own interface and runs the demo locally.
+The [Microsoft Document Intelligence Studio guide](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/studio-overview) informed the workflow of choosing an example or a file and comparing the extracted fields with a source preview. The independently implemented viewer pairs a source preview with extracted fields, following the [Microsoft sample analysis workflow](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/quickstarts/try-sample-label-tool?view=doc-intel-4.0.0). The same interface runs locally and on GitHub Pages. The Pages build contains installed browser dependencies, font files and language data served from the same origin. See the [deployed notices](https://kalsearin1106-cell.github.io/korean-document-ocr/licenses.html).
 
 ## npm package inventory
 
