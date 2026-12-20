@@ -9,7 +9,7 @@
   <link rel="icon" href="data:,">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; connect-src 'self'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'">
   <title>서류 금액 읽기 · 한국어 서류 OCR</title>
-  <link rel="stylesheet" href="./style.css?v=progress1">
+  <link rel="stylesheet" href="./style.css?v=mobile2">
 </head>
 <body>
   <header><nav class="wrap">
@@ -32,7 +32,7 @@
         <p id="caption" class="note">공식 원본 · 소득세법 시행규칙 별지 제42호서식(1)</p>
         <div class="tools"><button id="sample" disabled>예시 금액 읽기</button>
         <label class="picker">PDF·사진 선택<input id="file" type="file" multiple accept="image/png,image/jpeg,application/pdf" aria-describedby="limits" disabled></label></div>
-        <p class="note"><a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=164463411" target="_blank" rel="noopener noreferrer">서식 출처 · 소득세법 시행규칙 별지 제42호서식(1)</a></p><p class="note" id="limits">가상 서류만 사용하세요. PDF 최대 24MB · JPG, PNG 최대 12MB</p>
+        <div class="help"><p class="note"><a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=164463411" target="_blank" rel="noopener noreferrer">서식 출처 · 소득세법 시행규칙 별지 제42호서식(1)</a></p><p class="note" id="limits">가상 서류만 사용하세요. PDF 최대 24MB · JPG, PNG 최대 12MB</p></div>
       </section>
       <section aria-labelledby="result">
         <div class="bar"><h2 id="result">판독 결과</h2><button id="clear">화면 비우기</button></div>
@@ -56,7 +56,7 @@
     </details>
     <p class="note" id="hosting">파일과 결과는 브라우저 안에서 처리합니다. 사용자 자료는 모델 학습에 쓰지 않습니다.</p>
   <p class="note">GitHub Pages가 사이트와 모델을 제공합니다. 방문 시 보안 목적으로 IP 주소가 기록됩니다. <a href="./licenses.html">라이선스</a></p></main>
-  <dialog id="viewer" aria-label="서류 확대"><div>원본 미리보기<button id="close">닫기</button></div><canvas id="full"></canvas></dialog>
-  <script type="module" src="./demo.mjs?v=progress1"></script>
+  <dialog id="viewer" aria-label="서류 확대"><div>원본 미리보기<button id="scale" aria-pressed="false">크게 보기</button><button id="close">닫기</button></div><canvas id="full"></canvas></dialog>
+  <script type="module" src="./demo.mjs?v=mobile2"></script>
 </body>
 </html>

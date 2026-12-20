@@ -105,7 +105,31 @@ zoom.onclick=()=>{
   viewer.showModal();viewer.scrollTop=viewer.scrollLeft=0;
 };
 $('close').onclick=()=>viewer.close();
-viewer.onclose=()=>{$('full').width=0};
+function magnify(on){
+  viewer.classList.toggle('enlarged',on);
+  $('scale').setAttribute('aria-pressed',String(on));
+  $('scale').textContent=on?'전체 보기':'크게 보기';
+  viewer.scrollLeft=viewer.scrollTop=0;
+}
+$('scale').onclick=()=>magnify(!viewer.classList.contains('enlarged'));
+viewer.onclose=()=>{magnify(false);$('full').width=0};
+
+// Keep the source and help text in their original desktop positions.
+const narrow=matchMedia('(max-width:890px)');
+const help=document.querySelector('.help'),tools=document.querySelector('.tools');
+function arrange(){
+  if(narrow.matches)document.querySelector('.workspace').append(help);
+  else tools.after(help);
+}
+arrange();
+narrow.addEventListener('change',arrange);
+function revealReading(){
+  if(!narrow.matches||document.hidden)return;
+  const top=tools.getBoundingClientRect().top;
+  const bottom=$('stage').getBoundingClientRect().top+155;
+  const shift=Math.min(top-12,bottom-innerHeight);
+  if(shift>0)window.scrollBy({top:shift,behavior:'instant'});
+}
 
 const audit=document.querySelector('#audit'),details=document.querySelector('#details');
 document.querySelector('#catalog').textContent=Object.values(catalog).join(' · ');
@@ -187,6 +211,7 @@ async function run(files){
   state('판독 중','서류 준비 중','판독 중');
   details.replaceChildren();audit.textContent='';
   const rows=[];
+  revealReading();
   try{
     // Paint feedback before synchronous canvas work starts.
     if(!document.hidden)await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)));
