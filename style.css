@@ -87,7 +87,11 @@ dl div{padding:10px 0}
 
 .paper{height:382px;padding:12px;position:relative}
 #zoom{position:absolute;bottom:12px;right:12px;font-size:13px;background:white;border:1px solid #ccc;border-radius:8px;padding:7px 11px}
-.paper canvas{max-height:358px}
+.paper canvas,#official{max-height:358px;max-width:100%}
+#official{box-shadow:0 3px 14px #0001;cursor:zoom-in}
+#formbar:not([hidden]){display:flex;justify-content:space-between;align-items:center;margin:0 0 12px;gap:4px}
+#switch{font-size:13px;border:1px solid #ccc;padding:5px 9px;border-radius:7px}
+#switch:hover{background:#eee}
 #evidence{font-size:14px;margin:0 0 14px;color:#555}
 #crop{display:block;width:100%;max-width:340px;margin-top:10px;box-shadow:none}
 dialog{width:min(94vw,920px);max-height:92vh;padding:0;border:0;border-radius:12px}
@@ -96,7 +100,7 @@ dialog div{position:sticky;top:0;left:0;padding:14px 20px;background:white;displ
 #full{max-height:none;width:100%;display:block;box-shadow:none}
 @media(max-width:540px){
 .paper{height:285px;padding:8px}
-.paper canvas{max-height:268px}
+.paper canvas,#official{max-height:268px}
 #zoom{font-size:12px;padding:5px 7px;bottom:6px;right:6px}
 section:has(dl:not([hidden])) output.amount{font-size:30px}
 #full{min-width:700px}

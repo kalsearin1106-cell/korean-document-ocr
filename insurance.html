@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- Copyright 2026 kalsearin1106-cell
+     SPDX-License-Identifier: Apache-2.0 -->
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:,">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; connect-src 'self'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'">
+  <title>서류 금액 읽기 · 한국어 서류 OCR</title>
+  <link rel="stylesheet" href="./style.css?v=form42">
+</head>
+<body>
+  <header><nav class="wrap">
+    <strong><b>OCR</b> 한국어 서류 판독</strong>
+    <a href="https://github.com/kalsearin1106-cell/korean-document-ocr/blob/main/benchmarks/README.md" target="_blank" rel="noopener noreferrer">검증 데이터</a>
+    <a href="https://github.com/kalsearin1106-cell/korean-document-ocr" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </nav></header>
+  <main class="wrap">
+    <div class="intro"><div><h1>서류 금액 판독</h1>
+    <p>보험료납입증명서의 연간합계액을 읽고 원본과 비교하세요.</p></div>
+    <div class="safe">브라우저에서 처리 · 문서 전송 및 학습 없음</div></div>
+    <div class="workspace">
+      <section aria-labelledby="original">
+        <div class="bar"><h2 id="original">원본 미리보기</h2>
+        <div class="tabs" role="group" aria-label="보험료납입증명서 상태">
+        <button data-mode="0" aria-pressed="true">기본</button><button data-mode="1" aria-pressed="false">저해상도</button><button data-mode="2" aria-pressed="false">구김</button></div></div>
+        <div id="formbar"><strong>보험료납입증명서</strong><button id="switch" disabled>가상 작성본 보기</button></div>
+        <div class="paper"><img id="official" src="./assets/insurance.png" alt="소득세법 시행규칙 별지 제42호서식(1) 보험료납입증명서 공식 원본" fetchpriority="high"><canvas hidden role="img" aria-label="보험료납입증명서 가상 작성본"></canvas><button id="zoom" hidden>원본 확대</button>
+          <span id="empty" hidden>예시를 고르거나 가상 서류를 선택하세요.</span></div>
+        <p id="caption" class="note">공식 원본 · 소득세법 시행규칙 별지 제42호서식(1)</p>
+        <div class="tools"><button id="sample" disabled>예시 금액 읽기</button>
+        <label class="picker">PDF·사진 선택<input id="file" type="file" multiple accept="image/png,image/jpeg,application/pdf" aria-describedby="limits" disabled></label></div>
+        <p class="note"><a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=164463411" target="_blank" rel="noopener noreferrer">서식 출처 · 소득세법 시행규칙 별지 제42호서식(1)</a></p><p class="note" id="limits">가상 서류만 사용하세요. PDF 최대 24MB · JPG, PNG 최대 12MB</p>
+      </section>
+      <section aria-labelledby="result">
+        <div class="bar"><h2 id="result">판독 결과</h2><button id="clear">화면 비우기</button></div>
+        <div id="status">실행 대기</div>
+        <output aria-live="polite" aria-atomic="true">예시 금액 읽기를 눌러 주세요.</output>
+        <div id="evidence" hidden>원본 확대 · ㉑ 연간합계액<canvas id="crop" aria-label="원본의 연간합계액 부분"></canvas></div><dl id="summary"><div><dt>서류 유형</dt><dd id="kind">보험료납입증명서</dd></div><div><dt>입력 상태</dt><dd id="condition">기본</dd></div><div><dt>정답 대조</dt><dd id="match">판독 전</dd></div></dl>
+        <div id="audit" role="status"></div><div id="details"></div>
+        <p class="note">실제 업무에서는 금액을 원본과 대조하세요. 여러 파일을 선택하면 중복과 금액 차이를 함께 확인합니다.</p>
+      </section>
+    </div>
+    <aside><strong>합성 서류 검증</strong><span>전체 표본 <b>1,904장</b></span><span>금액 일치 <b>1,355 / 1,424건</b></span><span>판독 보류 <b>69건</b></span><span>금액 오독 <b>0건</b></span></aside>
+    <p class="note">실물 촬영 성능은 검증하지 않았습니다. 위 수치는 가상 서류 7개 세트의 결과입니다.</p>
+    <details class="support">
+      <summary>지원 서식과 판독 범위</summary>
+      <p>간소화 PDF와 증빙 서류 사진을 판독합니다. 서식 구조 34종에는 첨부 명세서와 이전 판본이 포함됩니다. 인식한 서식에 따라 읽을 수 있는 항목이 다릅니다.</p>
+      <h3>사진 금액 판독 13종</h3>
+      <p>원천징수영수증, 공제신고서, 진료비계산서, 교육비납입증명서, 기부금영수증, 보험료납입증명서, 주택마련저축납입증명서, 공제부금납입증명서, 장기주택저당차입금 이자상환증명서, 월차임 납부 확인서, 주택자금상환등증명서, 연금계좌 납입확인서, 신용카드등사용금액확인서</p>
+      <h3>인식 가능한 서식 구조</h3>
+      <p id="catalog"></p>
+    </details>
+    <p class="note" id="hosting">파일과 결과는 브라우저 안에서 처리합니다. 사용자 자료는 모델 학습에 쓰지 않습니다.</p>
+  <p class="note">GitHub Pages가 사이트와 모델을 제공합니다. 방문 시 보안 목적으로 IP 주소가 기록됩니다. <a href="./licenses.html">라이선스</a></p></main>
+  <dialog id="viewer" aria-label="서류 확대"><div>원본 미리보기<button id="close">닫기</button></div><canvas id="full"></canvas></dialog>
+  <script type="module" src="./demo.mjs?v=form42"></script>
+</body>
+</html>
