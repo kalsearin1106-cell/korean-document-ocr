@@ -398,3 +398,8 @@ THE SOFTWARE.
 
 /** @license zlib.js 2012 - imaya [ https://github.com/imaya/zlib.js ] The MIT License */
 ~~~~
+
+
+## Demo form
+
+The demo includes a grayscale rendering of page 1 of the [insurance premium certificate, Income Tax Act Enforcement Rule, Form 42(1)](https://www.law.go.kr/LSW/flDownload.do?flSeq=164463411), via the Korean National Law Information Center. The reference PDF digest is pinned under insurance in tools/catalog.json. The preview is rendered at scale 3 with PDFium. Only fictional entries and optical variations are drawn in the browser. This sample is not an issued certificate. No seal or signature is supplied.

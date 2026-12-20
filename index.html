@@ -19,25 +19,25 @@
   </nav></header>
   <main class="wrap">
     <div class="intro"><div><h1>서류 금액 판독</h1>
-    <p>예시를 고르고 판독을 실행해 원본과 결과를 비교하세요.</p></div>
+    <p>보험료납입증명서의 연간합계액을 읽고 원본과 비교하세요.</p></div>
     <div class="safe">브라우저에서 처리 · 문서 전송 및 학습 없음</div></div>
     <div class="workspace">
       <section aria-labelledby="original">
         <div class="bar"><h2 id="original">원본 미리보기</h2>
-        <div class="tabs" role="group" aria-label="가상 금액표 상태">
+        <div class="tabs" role="group" aria-label="보험료납입증명서 상태">
         <button data-mode="0" aria-pressed="true">기본</button><button data-mode="1" aria-pressed="false">저해상도</button><button data-mode="2" aria-pressed="false">구김</button></div></div>
-        <div class="paper"><canvas width="780" height="180" role="img" aria-label="가상 납부액 예시"></canvas>
+        <div class="paper"><canvas width="780" height="180" role="img" aria-label="가상 납부액 예시"></canvas><button id="zoom" hidden>원본 확대</button>
           <span id="empty" hidden>예시를 고르거나 가상 서류를 선택하세요.</span></div>
         <p id="caption" class="note"></p>
         <div class="tools"><button id="sample" disabled>예시 금액 읽기</button>
         <label class="picker">PDF·사진 선택<input id="file" type="file" multiple accept="image/png,image/jpeg,application/pdf" aria-describedby="limits" disabled></label></div>
-        <p class="note" id="limits">가상 서류만 사용하세요. PDF 최대 24MB · JPG, PNG 최대 12MB</p>
+        <p class="note"><a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=164463411" target="_blank" rel="noopener noreferrer">서식 출처 · 소득세법 시행규칙 별지 제42호서식(1)</a></p><p class="note" id="limits">가상 서류만 사용하세요. PDF 최대 24MB · JPG, PNG 최대 12MB</p>
       </section>
       <section aria-labelledby="result">
         <div class="bar"><h2 id="result">판독 결과</h2><button id="clear">화면 비우기</button></div>
         <div id="status">실행 대기</div>
         <output aria-live="polite" aria-atomic="true">예시 금액 읽기를 눌러 주세요.</output>
-        <dl id="summary"><div><dt>서류 유형</dt><dd id="kind">가상 금액표</dd></div><div><dt>입력 상태</dt><dd id="condition">기본</dd></div><div><dt>정답 대조</dt><dd id="match">판독 전</dd></div></dl>
+        <div id="evidence" hidden>원본 확대 · ㉑ 연간합계액<canvas id="crop" aria-label="원본의 연간합계액 부분"></canvas></div><dl id="summary"><div><dt>서류 유형</dt><dd id="kind">보험료납입증명서</dd></div><div><dt>입력 상태</dt><dd id="condition">기본</dd></div><div><dt>정답 대조</dt><dd id="match">판독 전</dd></div></dl>
         <div id="audit" role="status"></div><div id="details"></div>
         <p class="note">실제 업무에서는 금액을 원본과 대조하세요. 여러 파일을 선택하면 중복과 금액 차이를 함께 확인합니다.</p>
       </section>
@@ -54,6 +54,7 @@
     </details>
     <p class="note" id="hosting">파일과 결과는 브라우저 안에서 처리합니다. 사용자 자료는 모델 학습에 쓰지 않습니다.</p>
   <p class="note">GitHub Pages가 사이트와 모델을 제공합니다. 방문 시 보안 목적으로 IP 주소가 기록됩니다. <a href="./licenses.html">라이선스</a></p></main>
+  <dialog id="viewer" aria-label="서류 확대"><div>원본 미리보기<button id="close">닫기</button></div><canvas id="full"></canvas></dialog>
   <script type="module" src="./demo.mjs"></script>
 </body>
 </html>
