@@ -77,3 +77,9 @@ node tests/demo.mjs undefined
 [IBM Carbon 진행 막대 가이드](https://carbondesignsystem.com/components/progress-bar/usage/)를 참고했습니다. 전체 처리 시간을 예측하기 어려운 OCR 작업에는 백분율 없이 움직이는 막대를 사용합니다. 버튼과 결과 영역에서 판독 중임을 알리고, 여러 파일의 순서와 PDF에서 처리를 마친 쪽을 표시합니다. 운영체제에서 움직임 줄이기를 설정하면 문구와 정지 표시만 사용합니다.
 
 예시 판독 버튼을 누른 직후 버튼, 결과 상태, 정답 대조 문구가 모두 판독 중으로 바뀌고 진행 막대가 나타나는지 tests/demo.mjs에서 확인합니다. 완료 후에는 진행 막대가 사라지고 버튼을 다시 사용할 수 있어야 합니다.
+
+### 모바일 판독과 확대
+
+[SAP Fiori의 진행 중 표시 지침](https://www.sap.com/design-system/fiori-design-web/v1-145/ui-elements/busy-indicator-web-component)을 참고해 처리 상태를 판독 버튼과 결과 영역에 표시합니다. [Apple의 접근성 지침](https://developer.apple.com/design/human-interface-guidelines/accessibility)을 참고해 모바일 웹의 주요 조작 영역을 최소 44 × 44 CSS 픽셀로 설계했습니다. 원본은 화면 폭에 맞춰 열리며 크게 보기로 세부 항목을 확인할 수 있습니다.
+
+`node tests/mobile.mjs`는 Chrome 터치 에뮬레이션으로 여섯 화면 크기에서 진행 막대와 결과 금액의 위치, 원본 확대, 터치 영역을 확인합니다. 공개 사이트를 확인할 때는 명령 뒤에 체험 URL을 붙입니다. 실물 기기에서의 시험은 별도입니다.

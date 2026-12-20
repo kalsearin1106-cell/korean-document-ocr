@@ -111,3 +111,71 @@ dialog div{position:sticky;top:0;left:0;padding:14px 20px;background:white;displ
 section:has(dl:not([hidden])) output.amount{font-size:30px}
 #full{min-width:700px}
 }
+@media(max-width:890px){
+  nav{height:54px;gap:12px}
+  nav a,button,summary{min-height:44px;min-width:44px}
+  nav a,summary{display:flex;align-items:center}
+  nav a{justify-content:center;font-size:13px}
+  summary::after{content:"+";margin-left:auto;padding-left:8px}
+  details[open]>summary::after{content:"−"}
+  .intro{padding:12px 0;gap:0}
+  h1{font-size:23px;margin:0;line-height:1.4}
+  .intro p{display:none}
+  .safe{font-size:13px}
+  .workspace{gap:10px}
+  section{padding:12px 14px}
+  .bar{height:auto;min-height:44px;margin:0 0 6px;gap:5px;flex-wrap:wrap}
+  .bar h2{font-size:16px}
+  .tabs{padding:2px}
+  .tabs button,#clear{font-size:13px;padding:0 9px}
+  #clear{padding-right:0}
+  #formbar:not([hidden]){margin:0 0 6px}
+  #switch{font-size:13px;padding:4px 9px}
+  .paper{height:clamp(184px,28svh,292px);padding:8px}
+  .paper canvas,#official{max-height:clamp(168px,28svh - 16px,276px)}
+  #zoom{font-size:13px;padding:4px 8px;right:6px;bottom:6px}
+  #caption{font-size:13px;margin-top:5px;min-height:0}
+  .tools{gap:8px;margin-top:10px}
+  #sample,.picker{font-size:15px}
+  .help{order:3;padding:0 6px;min-width:0}
+  .help a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;text-decoration:underline}
+  .help p{margin:0}
+  .note{font-size:13px}
+  section[aria-labelledby=result]{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:0 10px;padding-top:5px}
+  section[aria-labelledby=result]>.bar{display:contents}
+  #result,#status,#clear{grid-row:1}
+  #result{grid-column:1}
+  #status{grid-column:2;justify-self:start;white-space:nowrap;font-size:12px}
+  #clear{grid-column:3}
+  section[aria-labelledby=result]>:not(.bar,#status){grid-column:1/-1;min-width:0}
+  #progress{height:6px;margin:5px 0 0}
+  section:has(dl:not([hidden])) #stage:not(.amount),#stage{font-size:15px;padding:6px 0 12px}
+  section:has(dl:not([hidden])) #stage.amount{font-size:30px;padding:1px 0 8px}
+  #evidence{margin:0 0 8px;font-size:13px}
+  #crop{margin-top:4px}
+  dl{margin-bottom:4px}
+  dl div{padding:9px 0}
+  #match{font-weight:700}
+  dialog{width:96vw;max-width:96vw}
+  dialog div{padding:5px 12px;gap:8px}
+  #scale{display:block;margin-left:auto;padding:0 8px;font-weight:700}
+  #full{min-width:0}
+  #viewer.enlarged #full{min-width:920px}
+  #viewer.enlarged{overscroll-behavior:contain}
+  .support{padding:6px 0}
+  main.wrap{padding-bottom:env(safe-area-inset-bottom)}
+}
+@media(min-width:891px){#scale{display:none}.help{grid-column:1/-1}}
+@media(max-width:370px){
+  .tabs button{padding:0 5px}
+  .bar h2{font-size:15px}
+  #sample,.picker{font-size:14px}
+  nav{gap:6px}
+  nav b{display:none}
+  #status{padding:4px 6px}
+  section{padding-inline:10px}
+}
+@media(max-width:890px) and (max-height:540px){
+  .intro{display:none}
+  .workspace{margin-top:8px}
+}
